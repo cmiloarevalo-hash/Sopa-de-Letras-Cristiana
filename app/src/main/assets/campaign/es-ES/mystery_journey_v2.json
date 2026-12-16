@@ -2,7 +2,7 @@
   "version": 2,
   "worlds": {
     "creacion": {
-      "reflection": "Dios hizo la luz y el cielo, y plantó un huerto.",
+      "reflection": "Dios hizo la luz, llamó cielos a la expansión y plantó un huerto.",
       "scenes": [
         {
           "id": "creacion-1",
@@ -12,20 +12,21 @@
             "UVA",
             "ZARZAS"
           ],
-          "clue": "¿Qué aparece cuando Dios dice «Sea la luz»?",
+          "clue": "¿Qué apareció al comienzo de la creación cuando Dios habló?",
           "ref": "Génesis 1:3"
         },
         {
           "id": "creacion-2",
-          "word": "CIELO",
+          "word": "CIELOS",
           "words": [
             "CAMPO",
             "ISLAS",
             "EDEN",
             "LUNAS",
-            "OLIVO"
+            "OLIVO",
+            "SOL"
           ],
-          "clue": "¿Cómo llamó Dios a la expansión que separó las aguas?",
+          "clue": "¿Qué nombre, en plural, dio Dios a la expansión que separó las aguas?",
           "ref": "Génesis 1:8"
         },
         {
@@ -45,19 +46,19 @@
       ]
     },
     "origenes": {
-      "reflection": "Adán y Eva tuvieron a Abel, que fue pastor de ovejas.",
+      "reflection": "Adam y Eva tuvieron a Abel, que fue pastor de ovejas. La grafía Adam corresponde a la RV1909.",
       "scenes": [
         {
           "id": "origenes-1",
-          "word": "ADAN",
+          "word": "ADAM",
           "words": [
             "ARBOL",
             "DIJO",
             "AIRE",
-            "NUBES"
+            "MUJER"
           ],
-          "clue": "¿Quién le puso nombre a los animales?",
-          "ref": "Génesis 2:19–20"
+          "clue": "¿Quién puso nombre a los animales? Usa la grafía que aparece en este versículo.",
+          "ref": "Génesis 2:20"
         },
         {
           "id": "origenes-2",
@@ -79,7 +80,7 @@
             "EDEN",
             "LABRAR"
           ],
-          "clue": "¿Cuál de los hijos de Adán y Eva fue pastor de ovejas?",
+          "clue": "¿Cuál de los hijos de Adán y Eva cuidaba ovejas?",
           "ref": "Génesis 4:2"
         }
       ]
@@ -164,8 +165,8 @@
             "OVEJAS",
             "BETEL"
           ],
-          "clue": "¿Quién soñó con una escalera que llegaba al cielo?",
-          "ref": "Génesis 28:10–12"
+          "clue": "¿Quién salió de Beer-seba rumbo a Harán?",
+          "ref": "Génesis 28:10"
         }
       ]
     },
@@ -209,13 +210,13 @@
             "ARENA",
             "SINAI"
           ],
-          "clue": "¿En qué se escribieron las palabras que Moisés recibió?",
+          "clue": "¿En qué soportes de piedra estaban escritas las palabras que recibió Moisés?",
           "ref": "Éxodo 31:18"
         }
       ]
     },
     "infancia": {
-      "reflection": "En Belén, María envolvió al niño Jesús en un pañal y lo acostó en un pesebre.",
+      "reflection": "María, madre de Jesús, lo acostó en un pesebre porque no había lugar en el mesón.",
       "scenes": [
         {
           "id": "infancia-1",
@@ -227,39 +228,39 @@
             "ISRAEL",
             "ANA"
           ],
-          "clue": "¿Quién recibió la visita del ángel Gabriel en Nazaret?",
-          "ref": "Lucas 1:26–27"
+          "clue": "¿Quién recibió la visita del ángel Gabriel en Nazaret? El versículo citado identifica a la persona.",
+          "ref": "Lucas 1:27"
         },
         {
           "id": "infancia-2",
-          "word": "BELEN",
+          "word": "JESUS",
           "words": [
-            "BURRO",
-            "ESTAR",
-            "LEY",
-            "ESTELA",
-            "NINO"
+            "JOSE",
+            "EDAD",
+            "SIMEON",
+            "UNO",
+            "SALVAR"
           ],
-          "clue": "¿En qué pueblo nació Jesús?",
-          "ref": "Lucas 2:4–7"
+          "clue": "¿Qué nombre recibió el niño a los ocho días de nacer?",
+          "ref": "Lucas 2:21"
         },
         {
           "id": "infancia-3",
-          "word": "PANAL",
+          "word": "MESON",
           "words": [
-            "PASTOR",
-            "ANGEL",
-            "NINO",
-            "ANA",
-            "LUZ"
+            "MARIA",
+            "ESTAR",
+            "SUELO",
+            "ORO",
+            "NINO"
           ],
-          "clue": "¿En qué envolvió María al niño Jesús al acostarlo?",
+          "clue": "¿En qué lugar no había sitio para la familia del recién nacido?",
           "ref": "Lucas 2:7"
         }
       ]
     },
     "ensenanzas": {
-      "reflection": "Jesús habló del pan, de la roca y del perdón.",
+      "reflection": "Jesús enseñó sobre el pan de vida y la casa sobre la peña. Pedro anunció el perdón.",
       "scenes": [
         {
           "id": "ensenanzas-1",
@@ -269,19 +270,19 @@
             "AYUNO",
             "NOCHE"
           ],
-          "clue": "¿De qué alimento dice Jesús que él es el de vida?",
+          "clue": "¿Con qué alimento de todos los días se compara Jesús al hablar de la vida?",
           "ref": "Juan 6:35"
         },
         {
           "id": "ensenanzas-2",
-          "word": "ROCA",
+          "word": "CASA",
           "words": [
-            "RIOS",
-            "OBRA",
-            "CASA",
-            "ARENA"
+            "CAMPO",
+            "ARENA",
+            "SAL",
+            "AGUA"
           ],
-          "clue": "¿Sobre qué construyó su casa la persona prudente?",
+          "clue": "¿Qué construyó sobre la peña el hombre prudente?",
           "ref": "Mateo 7:24"
         },
         {
@@ -295,8 +296,8 @@
             "ORAR",
             "NORMA"
           ],
-          "clue": "¿Qué pedimos por nuestras faltas en la oración que enseñó Jesús?",
-          "ref": "Mateo 6:12"
+          "clue": "¿Qué dice Pedro que podemos recibir por nuestros pecados?",
+          "ref": "Hechos 2:38"
         }
       ]
     },
@@ -313,8 +314,8 @@
             "REDES",
             "OVEJAS"
           ],
-          "clue": "¿A cuál pescador llamó Jesús también Cefas?",
-          "ref": "Juan 1:42"
+          "clue": "¿Con qué nombre se conocía a Simón, el hermano del pescador Andrés?",
+          "ref": "Mateo 4:18"
         },
         {
           "id": "amigos-2",
@@ -345,33 +346,35 @@
       ]
     },
     "resurreccion": {
-      "reflection": "La tumba quedó vacía: camino a Emaús encontraron a Jesús con vida.",
+      "reflection": "La piedra estaba apartada; camino a Emmaús, dos discípulos encontraron a Jesús con vida.",
       "scenes": [
         {
           "id": "resurreccion-1",
-          "word": "TUMBA",
+          "word": "PIEDRA",
           "words": [
-            "TIERRA",
-            "UNGIR",
-            "MUJER",
-            "BUSCAR",
+            "PASO",
+            "IRSE",
+            "ENTRAR",
+            "DIJO",
+            "ROPA",
             "ALBA"
           ],
-          "clue": "Al amanecer, las mujeres hallaron vacío el lugar donde habían sepultado a Jesús. ¿Cómo se llama ese lugar?",
-          "ref": "Lucas 24:1–3"
+          "clue": "¿Qué objeto encontraron apartado las mujeres al llegar al sepulcro?",
+          "ref": "Lucas 24:2"
         },
         {
           "id": "resurreccion-2",
-          "word": "EMAUS",
+          "word": "EMMAUS",
           "words": [
             "ENTRAR",
             "MESA",
+            "MARIA",
             "ANDAR",
             "UVAS",
             "SENDA"
           ],
-          "clue": "¿A qué pueblo iban los dos discípulos que encontraron a Jesús?",
-          "ref": "Lucas 24:13–15"
+          "clue": "¿Cómo se llamaba la aldea hacia la que iban los dos discípulos? Usa la grafía del versículo.",
+          "ref": "Lucas 24:13"
         },
         {
           "id": "resurreccion-3",
