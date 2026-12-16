@@ -12,7 +12,7 @@
             "UVA",
             "ZARZAS"
           ],
-          "clue": "¿Qué aparece cuando Dios dice «Sea la luz»?",
+          "clue": "¿Qué apareció al comienzo de la creación cuando Dios habló?",
           "ref": "Génesis 1:3"
         },
         {
@@ -79,8 +79,8 @@
             "EDEN",
             "LABRAR"
           ],
-          "clue": "¿Cuál de los hijos de Adán y Eva fue pastor de ovejas?",
-          "ref": "Génesis 4:2"
+          "clue": "¿Cuál de los hijos de Adán y Eva cuidaba ovejas?",
+          "ref": "Génesis 4:1–2"
         }
       ]
     },
@@ -209,7 +209,7 @@
             "ARENA",
             "SINAI"
           ],
-          "clue": "¿En qué se escribieron las palabras que Moisés recibió?",
+          "clue": "¿En qué soportes de piedra estaban escritas las palabras que recibió Moisés?",
           "ref": "Éxodo 31:18"
         }
       ]
@@ -227,7 +227,7 @@
             "ISRAEL",
             "ANA"
           ],
-          "clue": "¿Quién recibió la visita del ángel Gabriel en Nazaret?",
+          "clue": "¿Quién recibió la visita del ángel Gabriel en Nazaret? Lee también el versículo 27: el 26 presenta el lugar y el siguiente identifica a la persona.",
           "ref": "Lucas 1:26–27"
         },
         {
@@ -253,7 +253,7 @@
             "ANA",
             "LUZ"
           ],
-          "clue": "¿En qué envolvió María al niño Jesús al acostarlo?",
+          "clue": "¿Cómo se llama, en singular, una de las telas con las que María envolvió al recién nacido?",
           "ref": "Lucas 2:7"
         }
       ]
@@ -269,7 +269,7 @@
             "AYUNO",
             "NOCHE"
           ],
-          "clue": "¿De qué alimento dice Jesús que él es el de vida?",
+          "clue": "¿Con qué alimento de todos los días se compara Jesús al hablar de la vida?",
           "ref": "Juan 6:35"
         },
         {
@@ -313,8 +313,8 @@
             "REDES",
             "OVEJAS"
           ],
-          "clue": "¿A cuál pescador llamó Jesús también Cefas?",
-          "ref": "Juan 1:42"
+          "clue": "¿Con qué otro nombre se conocía al pescador Simón, a quien Jesús llamó Cefas?",
+          "ref": "Mateo 4:18; Juan 1:42"
         },
         {
           "id": "amigos-2",
@@ -357,7 +357,7 @@
             "BUSCAR",
             "ALBA"
           ],
-          "clue": "Al amanecer, las mujeres hallaron vacío el lugar donde habían sepultado a Jesús. ¿Cómo se llama ese lugar?",
+          "clue": "¿Cómo se llama, en una palabra de cinco letras, el lugar de sepultura que las mujeres encontraron vacío al amanecer?",
           "ref": "Lucas 24:1–3"
         },
         {
