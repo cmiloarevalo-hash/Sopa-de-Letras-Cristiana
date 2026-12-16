@@ -267,7 +267,11 @@ fun MysteryScreen(
         side = {
             Column(verticalArrangement = Arrangement.spacedBy(15.dp)) {
                 clueCard()
-                chips()
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("Palabras del tablero", fontFamily = Figtree, fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.sp, color = colors.text)
+                    chips()
+                }
             }
         },
         actions = {
