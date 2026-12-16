@@ -154,6 +154,13 @@ fun NewGameScreen(
                         for (cat in row) {
                             CategoryCard(
                                 cat = cat,
+                                subtitle = remember(cat.id, mode, size) {
+                                    if (mode == SetupMode.MYSTERY) {
+                                        "${container.words.loadMysteryJourney(cat.id).scenes.size} misterios"
+                                    } else {
+                                        "${container.words.thematicWordsForCategory(cat.id, size).size} palabras disponibles"
+                                    }
+                                },
                                 colorIndex = categories.indexOf(cat),
                                 selected = cat.id == category,
                                 onClick = { category = cat.id },
@@ -198,6 +205,7 @@ private fun sizeDescription(mode: SetupMode, size: Int, params: GenParams): Stri
 @Composable
 private fun CategoryCard(
     cat: WordCategoryData,
+    subtitle: String,
     colorIndex: Int,
     selected: Boolean,
     onClick: () -> Unit,
@@ -217,7 +225,7 @@ private fun CategoryCard(
         Box(Modifier.size(18.dp).clip(RoundedCornerShape(5.dp)).background(colors.found[colorIndex % colors.found.size]))
         Column {
             Text(cat.name, fontFamily = Bricolage, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = colors.text)
-            Text("${cat.words.size} palabras", fontFamily = Figtree, fontSize = 12.sp, color = colors.mute)
+            Text(subtitle, fontFamily = Figtree, fontSize = 12.sp, color = colors.mute)
         }
     }
 }

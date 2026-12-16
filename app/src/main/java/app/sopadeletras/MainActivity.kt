@@ -203,7 +203,7 @@ class MainActivity : ComponentActivity() {
                         }
                         val vm: GameViewModel = viewModel(
                             key = "daily-$today",
-                            factory = GameViewModelFactory(container.words.thematicWordsForCategory(bankId), params, seed, Language.fillFor(lang), assist),
+                            factory = GameViewModelFactory(container.words.thematicWordsForCategory(bankId, params.n), params, seed, Language.fillFor(lang), assist),
                         )
                         val streakLine = daily?.let {
                             if (displayedStreak(it.lastDay, today, it.streak) > 0) {
@@ -270,7 +270,7 @@ class MainActivity : ComponentActivity() {
                         val seed = remember(round) { Random.nextLong() }
                         val vm: TimeAttackViewModel = viewModel(
                             key = "time-$size-$category-$duration-$round",
-                            factory = TimeAttackViewModelFactory(container.words.thematicWordsForCategory(category), params, seed, Language.fillFor(lang), duration, assist),
+                            factory = TimeAttackViewModelFactory(container.words.thematicWordsForCategory(category, params.n), params, seed, Language.fillFor(lang), duration, assist),
                         )
                         TimeAttackScreen(
                             viewModel = vm,
@@ -418,7 +418,7 @@ class MainActivity : ComponentActivity() {
                         val seed = remember(round) { Random.nextLong() }
                         val vm: GameViewModel = viewModel(
                             key = "free-$size-$category-${difficulty.name}-$round",
-                            factory = GameViewModelFactory(container.words.thematicWordsForCategory(category), params, seed, Language.fillFor(lang), assist),
+                            factory = GameViewModelFactory(container.words.thematicWordsForCategory(category, params.n), params, seed, Language.fillFor(lang), assist),
                         )
                         GameScreen(
                             viewModel = vm,

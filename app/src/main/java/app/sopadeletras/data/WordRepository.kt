@@ -149,7 +149,8 @@ class WordRepository(private val context: Context) {
 
     fun loadMysteryJourney(category: String): MysteryJourney = mysteryJourneys.getValue(category)
 
-    fun thematicWordsForCategory(category: String): List<String> = thematicHintsForCategory(category).keys.toList()
+    fun thematicWordsForCategory(category: String, boardSize: Int): List<String> =
+        thematicHintsForCategory(category).keys.filter { it.length in 3..boardSize }
 
     fun thematicHintsForCategory(category: String): Map<String, BiblicalWordHint> = thematicWords.getValue(category)
 
