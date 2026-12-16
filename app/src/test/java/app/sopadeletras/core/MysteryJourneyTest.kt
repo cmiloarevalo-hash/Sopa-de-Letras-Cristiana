@@ -10,6 +10,26 @@ class MysteryJourneyTest {
         Regex("\"$name\"\\s*:\\s*\"([^\"]+)\"").find(text)?.groupValues?.get(1)
             ?: error("Falta $name")
 
+    @Test fun campaignAnswersDoNotRepeatAcrossEitherMode() {
+        val base = File("src/main/assets/campaign/es-ES")
+        val free = File(base, "mystery_journey_v2.json").readText()
+        val campaign = File(base, "levels-v1.json").readText().replace("\r\n", "\n")
+        val campaignMysteries = campaign.split("\n    {\n")
+            .filter { "\"kind\": \"MISTERIOSO\"" in it }
+        assertEquals(10, campaignMysteries.size)
+        val freeAnswers = Regex("""\{\s*"id":(.*?)\}""", RegexOption.DOT_MATCHES_ALL)
+            .findAll(free).map { field(it.value, "word") }.toSet()
+        val campaignAnswers = campaignMysteries.map { level ->
+            val mystery = level.substringAfter("\"mystery\": {")
+            val answer = field(mystery, "word")
+            assertEquals(answer, field(mystery, "initialsRule"))
+            assertTrue(field(mystery, "reference").isNotBlank())
+            answer
+        }
+        assertEquals(10, campaignAnswers.toSet().size)
+        assertTrue("A campaign answer repeats a free mystery", campaignAnswers.none { it in freeAnswers })
+    }
+
     @Test fun everySceneHasADistinctAnswerAndWorksAtEverySize() {
         val json = File("src/main/assets/campaign/es-ES/mystery_journey_v2.json").readText()
         val scenes = Regex("""\{\s*"id":(.*?)\}""", RegexOption.DOT_MATCHES_ALL)

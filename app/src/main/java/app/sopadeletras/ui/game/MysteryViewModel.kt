@@ -51,7 +51,7 @@ class MysteryViewModel(
             puzzle = if (fixedMystery != null)
                 PuzzleGenerator.genCampaignMystery(boardSize, bankWords, fixedMystery, seed, fill)
             else PuzzleGenerator.genMystery(boardSize, bankWords, mysteries, seed, fill),
-            found = rebuildFound(initial?.foundWords.orEmpty()),
+            found = rebuildFound(initial?.foundWords.orEmpty().filter { fixedMystery == null || it in bankWords }),
             elapsed = initial?.elapsed ?: 0,
             hintsUsed = initial?.hints ?: 0,
         ),

@@ -3043,27 +3043,25 @@
       "boardSize": 8,
       "kind": "MISTERIOSO",
       "words": [
-        "PADRES",
-        "ESCUCHA",
-        "REGLAS",
-        "DECIDIR",
-        "ORIGEN",
-        "NOMBRE"
+        "FIGUERA",
+        "RAMA",
+        "UNO",
+        "TUNICAS",
+        "OIR"
       ],
-      "wordCount": 6,
+      "wordCount": 5,
       "mystery": {
-        "word": "PERDON",
-        "clue": "Génesis 3 relata decisiones y sus consecuencias. ¿Qué actitud nos ayuda a reconocer el daño y reconciliarnos?",
-        "reference": "Génesis 3:8–13",
+        "word": "FRUTO",
+        "clue": "Según el relato de Edén, ¿qué tomó y comió Eva del árbol que se les había prohibido?",
+        "reference": "Génesis 3:6",
         "acrosticWords": [
-          "PADRES",
-          "ESCUCHA",
-          "REGLAS",
-          "DECIDIR",
-          "ORIGEN",
-          "NOMBRE"
+          "FIGUERA",
+          "RAMA",
+          "UNO",
+          "TUNICAS",
+          "OIR"
         ],
-        "initialsRule": "PERDON"
+        "initialsRule": "FRUTO"
       },
       "bibleHint": "En Génesis 3 se narran decisiones y sus consecuencias. Recuerda que podemos aprender a tratar mejor a los demás.",
       "bibleReference": "Génesis 3:1–24",
@@ -3071,46 +3069,39 @@
       "wordPoolEpisode": 2,
       "wordHints": [
         {
-          "word": "PADRES",
-          "initial": "P",
-          "clue": "En la RV1909, completa la expresión de este pasaje: «Y tú vendrás á tus _____ en paz, y serás sepultado en».",
-          "reference": "Génesis 15:15",
-          "referenceType": "literal"
-        },
-        {
-          "word": "ESCUCHA",
-          "initial": "E",
-          "clue": "En la RV1909, completa la expresión de este pasaje: «_____, Job, y óyeme; calla, y yo».",
-          "reference": "Job 33:31",
-          "referenceType": "literal"
-        },
-        {
-          "word": "REGLAS",
-          "initial": "R",
-          "clue": "En la RV1909, completa la expresión de este pasaje: «toda su forma, y todas sus _____, y las pongan por obra.».",
-          "reference": "Ezequiel 43:11",
-          "referenceType": "literal"
-        },
-        {
-          "word": "DECIDIR",
-          "initial": "D",
-          "clue": "En la RV1909, completa la expresión de este pasaje: «cosa, en legítima asamblea se pueda _____.».",
-          "reference": "Hechos 19:39",
-          "referenceType": "literal"
-        },
-        {
-          "word": "ORIGEN",
-          "initial": "O",
-          "clue": "Punto o momento del que procede algo. Busca esa idea en el relato vinculado a la referencia.",
-          "reference": "Génesis 3:1",
+          "word": "FIGUERA",
+          "initial": "F",
+          "clue": "¿De qué árbol eran las hojas que cosieron para cubrirse?",
+          "reference": "Génesis 3:7",
           "referenceType": "tematico"
         },
         {
-          "word": "NOMBRE",
-          "initial": "N",
-          "clue": "En la RV1909, completa la expresión de este pasaje: «Y llamó el hombre el _____ de su mujer, Eva; por cuanto».",
-          "reference": "Génesis 3:20",
-          "referenceType": "literal"
+          "word": "RAMA",
+          "initial": "R",
+          "clue": "Parte del árbol que sostiene sus hojas y frutos.",
+          "reference": "Génesis 3:6",
+          "referenceType": "tematico"
+        },
+        {
+          "word": "UNO",
+          "initial": "U",
+          "clue": "Cantidad de árboles cuyo fruto se les dijo que no comieran en este diálogo.",
+          "reference": "Génesis 3:1–3",
+          "referenceType": "tematico"
+        },
+        {
+          "word": "TUNICAS",
+          "initial": "T",
+          "clue": "Prendas que Dios hizo para Adán y Eva.",
+          "reference": "Génesis 3:21",
+          "referenceType": "tematico"
+        },
+        {
+          "word": "OIR",
+          "initial": "O",
+          "clue": "Percibir un sonido, como hicieron cuando escucharon a Dios en el huerto.",
+          "reference": "Génesis 3:8",
+          "referenceType": "tematico"
         }
       ]
     },
@@ -7350,27 +7341,27 @@
       "boardSize": 10,
       "kind": "MISTERIOSO",
       "words": [
-        "PADRE",
-        "EGIPTO",
-        "RESPETO",
-        "DESIERTO",
-        "ORACION",
-        "NUEVO"
+        "REBANO",
+        "ESAU",
+        "BETUEL",
+        "ENVIADO",
+        "CAMELLOS",
+        "ABRAHAM"
       ],
       "wordCount": 6,
       "mystery": {
-        "word": "PERDON",
-        "clue": "En Génesis 50, los hermanos de José buscan reconciliarse. ¿Qué palabra expresa dejar atrás una ofensa sin negar el daño?",
-        "reference": "Génesis 50:17–21",
+        "word": "REBECA",
+        "clue": "¿Cómo se llamaba la mujer que dio de beber al siervo de Abraham y a sus camellos?",
+        "reference": "Génesis 24:15–20",
         "acrosticWords": [
-          "PADRE",
-          "EGIPTO",
-          "RESPETO",
-          "DESIERTO",
-          "ORACION",
-          "NUEVO"
+          "REBANO",
+          "ESAU",
+          "BETUEL",
+          "ENVIADO",
+          "CAMELLOS",
+          "ABRAHAM"
         ],
-        "initialsRule": "PERDON"
+        "initialsRule": "REBECA"
       },
       "bibleHint": "En Génesis se narran la familia de Isaac, Rebeca y Jacob. El respeto ayuda a convivir.",
       "bibleReference": "Génesis 24–35",
@@ -7378,46 +7369,46 @@
       "wordPoolEpisode": 2,
       "wordHints": [
         {
-          "word": "PADRE",
-          "initial": "P",
-          "clue": "En la RV1909, completa la expresión de este pasaje: «irás á la casa de mi _____, y á mi parentela, y tomarás».",
-          "reference": "Génesis 24:38",
-          "referenceType": "literal"
-        },
-        {
-          "word": "EGIPTO",
-          "initial": "E",
-          "clue": "En la RV1909, completa la expresión de este pasaje: «hasta Shur, que está enfrente de _____ viniendo á Asiria; y murió en».",
-          "reference": "Génesis 25:18",
-          "referenceType": "literal"
-        },
-        {
-          "word": "RESPETO",
+          "word": "REBANO",
           "initial": "R",
-          "clue": "En la RV1909, completa la expresión de este pasaje: «les envió su hijo, diciendo: Tendrán _____ á mi hijo.».",
-          "reference": "San Mateo 21:37",
-          "referenceType": "literal"
+          "clue": "Conjunto de ovejas que formaban parte de los bienes de Abraham.",
+          "reference": "Génesis 24:35",
+          "referenceType": "tematico"
         },
         {
-          "word": "DESIERTO",
-          "initial": "D",
-          "clue": "En la RV1909, completa la expresión de este pasaje: «Y habitó en el _____ de Parán; y su madre le».",
-          "reference": "Génesis 21:21",
-          "referenceType": "literal"
+          "word": "ESAU",
+          "initial": "E",
+          "clue": "Hermano de Jacob que nació primero.",
+          "reference": "Génesis 25:25–26",
+          "referenceType": "tematico"
         },
         {
-          "word": "ORACION",
-          "initial": "O",
-          "clue": "En la RV1909, completa la expresión de este pasaje: «Tú oyes la _____: á ti vendrá toda carne.».",
-          "reference": "Salmos 65:2",
-          "referenceType": "literal"
+          "word": "BETUEL",
+          "initial": "B",
+          "clue": "Padre de Rebeca.",
+          "reference": "Génesis 24:15",
+          "referenceType": "tematico"
         },
         {
-          "word": "NUEVO",
-          "initial": "N",
-          "clue": "En la RV1909, completa la expresión de este pasaje: «Dijo de _____ Dios á Abraham: Tú empero guardarás».",
-          "reference": "Génesis 17:9",
-          "referenceType": "literal"
+          "word": "ENVIADO",
+          "initial": "E",
+          "clue": "El siervo salió por encargo de Abraham: ¿qué palabra describe a quien va en nombre de otro?",
+          "reference": "Génesis 24:9–10",
+          "referenceType": "tematico"
+        },
+        {
+          "word": "CAMELLOS",
+          "initial": "C",
+          "clue": "Animales a los que Rebeca dio de beber.",
+          "reference": "Génesis 24:19–20",
+          "referenceType": "tematico"
+        },
+        {
+          "word": "ABRAHAM",
+          "initial": "A",
+          "clue": "Padre de Isaac que mandó a su siervo en busca de esposa para su hijo.",
+          "reference": "Génesis 24:2–4",
+          "referenceType": "tematico"
         }
       ]
     },
