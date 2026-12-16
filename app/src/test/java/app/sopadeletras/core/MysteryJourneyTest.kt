@@ -49,10 +49,14 @@ class MysteryJourneyTest {
             assertTrue(id, answer.length in 3..6 && words.all { it.length in 3..6 })
             for (n in listOf(6, 8, 10)) {
                 val seed = id.hashCode().toLong() * 1009L + n
-                val puzzle = PuzzleGenerator.genCampaignMystery(
-                    n, words, MysteryEntry(answer, field(scene, "clue"), field(scene, "ref")),
-                    seed, Language.ES_FILL,
-                )
+                val puzzle = runCatching {
+                    PuzzleGenerator.genCampaignMystery(
+                        n, words, MysteryEntry(answer, field(scene, "clue"), field(scene, "ref")),
+                        seed, Language.ES_FILL,
+                    )
+                }.getOrElse { cause ->
+                    throw AssertionError("No se pudo crear $id en ${n}x$n (seed=$seed)", cause)
+                }
                 assertEquals(id, n, puzzle.n)
                 assertEquals(id, words.toSet(), puzzle.words.map { it.word }.toSet())
                 assertEquals(id, answer, puzzle.mystery?.word)
