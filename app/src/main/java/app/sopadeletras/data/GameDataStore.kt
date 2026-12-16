@@ -101,6 +101,14 @@ class GameDataStore(context: Context) {
         }
     }
 
+    fun lastFreeBoardWords(category: String): Flow<Set<String>> = store.data.map {
+        it[stringSetPreferencesKey("free_v2_previous_$category")].orEmpty()
+    }
+
+    suspend fun saveLastFreeBoardWords(category: String, words: Set<String>) {
+        store.edit { it[stringSetPreferencesKey("free_v2_previous_$category")] = words }
+    }
+
     // Versioned separately from saved campaign levels and scores.
     fun freeMysteryProgress(category: String): Flow<Int> = store.data.map {
         it[intPreferencesKey("free_mystery_v2_$category")] ?: 0

@@ -28,6 +28,7 @@ import app.sopadeletras.core.WORLDS
 import app.sopadeletras.core.campaignSeed
 import app.sopadeletras.core.dailyCategoryIndex
 import app.sopadeletras.core.dailySeedNumber
+import app.sopadeletras.core.freeBoardBank
 import app.sopadeletras.core.diffParams
 import app.sopadeletras.core.displayedStreak
 import app.sopadeletras.core.levelInfo
@@ -414,41 +415,81 @@ class MainActivity : ComponentActivity() {
                         val assist by container.settings.directionAssist.collectAsState(initial = true)
                         val bank = remember(category) { container.words.loadCategory(lang, category) }
                         val params = remember(size, difficulty) { diffParams(size, difficulty) }
-                        var round by remember { mutableIntStateOf(0) }
-                        val seed = remember(round) { Random.nextLong() }
-                        val vm: GameViewModel = viewModel(
-                            key = "free-$size-$category-${difficulty.name}-$round",
-                            factory = GameViewModelFactory(container.words.thematicWordsForCategory(category, params.n), params, seed, Language.fillFor(lang), assist),
-                        )
-                        GameScreen(
-                            viewModel = vm,
-                            title = bank.name,
-                            subtitle = "Juego libre · $size×$size · ${difficultyLabel(difficulty)}",
-                            onExit = { nav.popBackStack() },
-                            onNext = { round++ },
-                            onWin = { stars, seconds ->
-                                scope.launch {
-                                    container.gameData.addResult(
-                                        StoredResult(
-                                            mode = "FREE", language = lang, difficulty = difficulty.name,
-                                            level = null, n = size, category = category, seconds = seconds,
-                                            hints = vm.state.value.hintsUsed, stars = stars, score = 0,
-                                            words = params.words, finishedAt = System.currentTimeMillis(),
-                                        ),
+                        val vocabulary = remember(category, size) {
+                            container.words.thematicWordsForCategory(category, size)
+                        }
+                        val savedPrevious = remember(category) { container.gameData.lastFreeBoardWords(category) }
+                        val persisted by savedPrevious.collectAsState(initial = null)
+                        if (persisted != null) {
+                            var previous by remember(category) {
+                                androidx.compose.runtime.mutableStateOf(requireNotNull(persisted))
+                            }
+                            var round by remember { mutableIntStateOf(0) }
+                            val candidates = remember(vocabulary, previous, params) {
+                                freeBoardBank(vocabulary, previous, params)
+                            }
+                            if (candidates == null) {
+                                androidx.compose.foundation.layout.Column(
+                                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                                    verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+                                    horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+                                ) {
+                                    androidx.compose.material3.Text("No quedan suficientes palabras nuevas para este tamaño y dificultad.")
+                                    androidx.compose.material3.Button(onClick = {
+                                        previous = emptySet()
+                                        round++
+                                    }) { androidx.compose.material3.Text("Repetir tema") }
+                                    androidx.compose.material3.TextButton(onClick = { nav.popBackStack() }) {
+                                        androidx.compose.material3.Text("Volver")
+                                    }
+                                }
+                            } else {
+                                val seed = remember(round) { Random.nextLong() }
+                                val vm: GameViewModel = viewModel(
+                                    key = "free-v2-$size-$category-${difficulty.name}-$round",
+                                    factory = GameViewModelFactory(candidates, params, seed, Language.fillFor(lang), assist),
+                                )
+                                val played = vm.state.value.puzzle.words.map { it.word }.toSet()
+                                val hasNext = freeBoardBank(vocabulary, played, params) != null
+                                androidx.compose.runtime.key(round) {
+                                    GameScreen(
+                                        viewModel = vm,
+                                        title = bank.name,
+                                        subtitle = "Juego libre · $size×$size · ${difficultyLabel(difficulty)}",
+                                        onExit = { nav.popBackStack() },
+                                        winPrimaryLabel = if (hasNext) "Siguiente" else "Repetir tema",
+                                        winExtraLine = if (hasNext) null else "No quedan suficientes palabras nuevas para este tablero.",
+                                        onNext = {
+                                            previous = if (hasNext) played else emptySet()
+                                            round++
+                                        },
+                                        onWin = { stars, seconds ->
+                                            scope.launch {
+                                                container.gameData.saveLastFreeBoardWords(category, played)
+                                                container.gameData.addResult(
+                                                    StoredResult(
+                                                        mode = "FREE", language = lang, difficulty = difficulty.name,
+                                                        level = null, n = size, category = category, seconds = seconds,
+                                                        hints = vm.state.value.hintsUsed, stars = stars, score = 0,
+                                                        words = played.size, finishedAt = System.currentTimeMillis(),
+                                                    ),
+                                                )
+                                            }
+                                        },
+                                        haptics = haptics,
+                                        letterScale = letterScale,
+                                        colorblind = colorblind,
+                                        sounds = container.sounds,
+                                        sound = sound,
+                                        wordHints = container.words.thematicHintsForCategory(category),
+                                        bibleHint = bankBible(category).bibleHint,
+                                        bibleReference = bankBible(category).reference,
+                                        onReadBible = openBible,
+                                            worldIndex = CAMPAIGN_BANK_IDS.indexOf(category).coerceAtLeast(0),
                                     )
                                 }
-                            },
-                            haptics = haptics,
-                            letterScale = letterScale,
-                            colorblind = colorblind,
-                            sounds = container.sounds,
-                            sound = sound,
-                            wordHints = container.words.thematicHintsForCategory(category),
-                            bibleHint = bankBible(category).bibleHint,
-                            bibleReference = bankBible(category).reference,
-                            onReadBible = openBible,
-                                worldIndex = CAMPAIGN_BANK_IDS.indexOf(category).coerceAtLeast(0),
-                        )
+                            }
+                        }
                     }
                     composable(
                         route = "gameCampaign/{level}?resume={resume}",
