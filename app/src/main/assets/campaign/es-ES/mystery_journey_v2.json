@@ -220,16 +220,16 @@
       "scenes": [
         {
           "id": "infancia-1",
-          "word": "MADRE",
+          "word": "MARIA",
           "words": [
-            "MARIA",
+            "MADRE",
             "ANGEL",
-            "DIJO",
-            "REGION",
-            "ESTAR"
+            "REYES",
+            "ISRAEL",
+            "ANA"
           ],
-          "clue": "Cuando Isabel recibió a María, ¿qué parentesco dijo que tenía María con su Señor?",
-          "ref": "Lucas 1:43"
+          "clue": "¿Quién recibió la visita del ángel Gabriel en Nazaret? El versículo citado identifica a la persona.",
+          "ref": "Lucas 1:27"
         },
         {
           "id": "infancia-2",
