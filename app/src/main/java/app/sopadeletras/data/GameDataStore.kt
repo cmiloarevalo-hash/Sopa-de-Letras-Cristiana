@@ -101,6 +101,24 @@ class GameDataStore(context: Context) {
         }
     }
 
+    // Versioned separately from saved campaign levels and scores.
+    fun freeMysteryProgress(category: String): Flow<Int> = store.data.map {
+        it[intPreferencesKey("free_mystery_v2_$category")] ?: 0
+    }
+
+    suspend fun completeFreeMystery(category: String, scene: Int, sceneCount: Int) {
+        require(scene in 0 until sceneCount)
+        store.edit { prefs ->
+            val key = intPreferencesKey("free_mystery_v2_$category")
+            val completed = prefs[key] ?: 0
+            if (scene == completed) prefs[key] = scene + 1
+        }
+    }
+
+    suspend fun replayFreeMystery(category: String) {
+        store.edit { it.remove(intPreferencesKey("free_mystery_v2_$category")) }
+    }
+
     fun resultsFlow(): Flow<List<StoredResult>> = store.data.map { prefs ->
         (prefs[stringSetPreferencesKey("results")] ?: emptySet()).map(::decodeResult)
     }

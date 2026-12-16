@@ -100,6 +100,7 @@ fun MysteryScreen(
     bibleReference: String = "Génesis 1",
     onReadBible: (String) -> Unit = {},
     worldIndex: Int? = null,
+    winReflection: String? = null,
 ) {
     val colors = LocalSopaColors.current
     val mysteryTextColor = if (colors.bg == TokyoNight.bg) colors.accent else Color(0xFF94600C)
@@ -303,6 +304,7 @@ fun MysteryScreen(
                     secondaryLabel = winSecondaryLabel,
                     onPrimary = onNext,
                     onSecondary = onExit,
+                    reflection = winReflection,
                 )
             }
             if (showBibleHint && mystery != null) {
@@ -573,12 +575,13 @@ private fun MysteryWinOverlay(
     secondaryLabel: String,
     onPrimary: () -> Unit,
     onSecondary: () -> Unit,
+    reflection: String?,
 ) {
     // Use the same full-size children's star celebration as the campaign.
     WinOverlay(
         title = "¡Palabra descubierta!",
         stars = stars,
-        summary = "¡Acertaste el misterio bíblico!",
+        summary = reflection ?: "¡Acertaste el misterio bíblico!",
         extraLine = "Lee también: $reference · ${formatElapsed(seconds)}",
         primaryLabel = primaryLabel,
         onPrimary = onPrimary,

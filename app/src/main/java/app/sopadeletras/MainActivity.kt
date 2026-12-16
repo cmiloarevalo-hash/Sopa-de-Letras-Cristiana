@@ -203,7 +203,7 @@ class MainActivity : ComponentActivity() {
                         }
                         val vm: GameViewModel = viewModel(
                             key = "daily-$today",
-                            factory = GameViewModelFactory(container.words.campaignWordsForCategory(bankId), params, seed, Language.fillFor(lang), assist),
+                            factory = GameViewModelFactory(container.words.thematicWordsForCategory(bankId), params, seed, Language.fillFor(lang), assist),
                         )
                         val streakLine = daily?.let {
                             if (displayedStreak(it.lastDay, today, it.streak) > 0) {
@@ -241,7 +241,7 @@ class MainActivity : ComponentActivity() {
                             colorblind = colorblind,
                             sounds = container.sounds,
                             sound = sound,
-                            wordHints = container.words.wordHintsForCategory(bankId),
+                            wordHints = container.words.thematicHintsForCategory(bankId),
                             bibleHint = bankBible(bankId).bibleHint,
                             bibleReference = bankBible(bankId).reference,
                             onReadBible = openBible,
@@ -270,7 +270,7 @@ class MainActivity : ComponentActivity() {
                         val seed = remember(round) { Random.nextLong() }
                         val vm: TimeAttackViewModel = viewModel(
                             key = "time-$size-$category-$duration-$round",
-                            factory = TimeAttackViewModelFactory(container.words.campaignWordsForCategory(category), params, seed, Language.fillFor(lang), duration, assist),
+                            factory = TimeAttackViewModelFactory(container.words.thematicWordsForCategory(category), params, seed, Language.fillFor(lang), duration, assist),
                         )
                         TimeAttackScreen(
                             viewModel = vm,
@@ -299,7 +299,7 @@ class MainActivity : ComponentActivity() {
                             colorblind = colorblind,
                             sounds = container.sounds,
                             sound = sound,
-                            wordHints = container.words.wordHintsForCategory(category),
+                            wordHints = container.words.thematicHintsForCategory(category),
                             bibleHint = bankBible(category).bibleHint,
                             bibleReference = bankBible(category).reference,
                             onReadBible = openBible,
@@ -317,52 +317,86 @@ class MainActivity : ComponentActivity() {
                         val category = entry.arguments?.getString("category").orEmpty()
                         val assist by container.settings.directionAssist.collectAsState(initial = true)
                         val bank = remember(category) { container.words.loadCategory(lang, category) }
-                        // Free mystery respects the size chosen on the setup screen.
-                        // The campaign's special level can use a different board size.
-                        val challenge = remember(category, size) {
-                            container.words.loadFreeMystery(category, size)
-                        }
-                        val board = size
-                        var round by remember { mutableIntStateOf(0) }
-                        val seed = remember(round) { Random.nextLong() }
-                        val vm: app.sopadeletras.ui.game.MysteryViewModel = viewModel(
-                            key = "freemys-$size-$category-$round",
-                            factory = MysteryViewModelFactory(
-                                challenge.words, emptyMap(), board, seed,
-                                Language.ES_FILL, assist, fixedMystery = challenge.mystery,
-                            ),
-                        )
-                        MysteryScreen(
-                            viewModel = vm,
-                            title = "Palabra misteriosa",
-                            subtitle = "${bank.name} · $board×$board · acróstico bíblico",
-                            winPrimaryLabel = "Siguiente",
-                            winSecondaryLabel = "Inicio",
-                            onExit = { nav.popBackStack() },
-                            onNext = { round++ },
-                            onWin = { stars, seconds ->
-                                scope.launch {
-                                    container.gameData.addResult(
-                                        StoredResult(
-                                            mode = "MYSTERY", language = lang, difficulty = "",
-                                            level = null, n = board, category = category,
-                                            seconds = seconds, hints = vm.state.value.hintsUsed,
-                                            stars = stars, score = 0, words = vm.state.value.found.size,
-                                            finishedAt = System.currentTimeMillis(),
-                                        ),
+                        val journey = remember(category) { container.words.loadMysteryJourney(category) }
+                        val progressFlow = remember(category) { container.gameData.freeMysteryProgress(category) }
+                        val completed by progressFlow.collectAsState(initial = -1)
+                        if (completed >= 0) {
+                            val entryCompleted = remember(category) { completed }
+                            var round by remember(category) {
+                                mutableIntStateOf(entryCompleted.coerceAtMost(journey.scenes.lastIndex))
+                            }
+                            val replaying = remember(category) { androidx.compose.runtime.mutableStateOf(false) }
+                            if (entryCompleted >= journey.scenes.size && !replaying.value) {
+                                androidx.compose.foundation.layout.Column(
+                                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                                    verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+                                    horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+                                ) {
+                                    androidx.compose.material3.Text(journey.reflection)
+                                    androidx.compose.material3.Button(onClick = {
+                                        scope.launch {
+                                            container.gameData.replayFreeMystery(category)
+                                            round = 0
+                                            replaying.value = true
+                                        }
+                                    }) { androidx.compose.material3.Text("Volver a jugar") }
+                                    androidx.compose.material3.TextButton(onClick = { nav.popBackStack() }) {
+                                        androidx.compose.material3.Text("Inicio")
+                                    }
+                                }
+                            } else {
+                                val challenge = journey.scenes[round]
+                                val isFinal = round == journey.scenes.lastIndex
+                                val seed = remember(challenge.id, size) {
+                                    (challenge.id.hashCode().toLong() shl 32) xor size.toLong()
+                                }
+                                val vm: app.sopadeletras.ui.game.MysteryViewModel = viewModel(
+                                    key = "freemys-v2-$size-${challenge.id}",
+                                    factory = MysteryViewModelFactory(
+                                        challenge.words, emptyMap(), size, seed,
+                                        Language.ES_FILL, assist, fixedMystery = challenge.mystery,
+                                    ),
+                                )
+                                androidx.compose.runtime.key(challenge.id) {
+                                    MysteryScreen(
+                                        viewModel = vm,
+                                        title = "Palabra misteriosa",
+                                        subtitle = "${bank.name} · ${size}×$size · Misterio ${round + 1} de ${journey.scenes.size}",
+                                        winPrimaryLabel = if (isFinal) "Finalizar" else "Siguiente",
+                                        winSecondaryLabel = "Inicio",
+                                        onExit = { nav.popBackStack() },
+                                        onNext = {
+                                            if (isFinal) nav.popBackStack() else round++
+                                        },
+                                        onWin = { stars, seconds ->
+                                            val solvedRound = round
+                                            scope.launch {
+                                                container.gameData.completeFreeMystery(category, solvedRound, journey.scenes.size)
+                                                container.gameData.addResult(
+                                                    StoredResult(
+                                                        mode = "MYSTERY", language = lang, difficulty = "",
+                                                        level = null, n = size, category = category,
+                                                        seconds = seconds, hints = vm.state.value.hintsUsed,
+                                                        stars = stars, score = 0, words = vm.state.value.found.size,
+                                                        finishedAt = System.currentTimeMillis(),
+                                                    ),
+                                                )
+                                            }
+                                        },
+                                        haptics = haptics,
+                                        letterScale = letterScale,
+                                        colorblind = colorblind,
+                                        sounds = container.sounds,
+                                        sound = sound,
+                                        wordHints = emptyMap(),
+                                        bibleReference = challenge.mystery.reference,
+                                        onReadBible = openBible,
+                                        worldIndex = CAMPAIGN_BANK_IDS.indexOf(category).coerceAtLeast(0),
+                                        winReflection = if (isFinal) journey.reflection else null,
                                     )
                                 }
-                            },
-                            haptics = haptics,
-                            letterScale = letterScale,
-                            colorblind = colorblind,
-                            sounds = container.sounds,
-                            sound = sound,
-                            wordHints = container.words.wordHintsForCategory(category),
-                            bibleReference = challenge.mystery.reference,
-                            onReadBible = openBible,
-                                worldIndex = CAMPAIGN_BANK_IDS.indexOf(category).coerceAtLeast(0),
-                        )
+                            }
+                        }
                     }
                     composable(
                         route = "gameFree/{size}/{category}/{difficulty}",
@@ -384,7 +418,7 @@ class MainActivity : ComponentActivity() {
                         val seed = remember(round) { Random.nextLong() }
                         val vm: GameViewModel = viewModel(
                             key = "free-$size-$category-${difficulty.name}-$round",
-                            factory = GameViewModelFactory(container.words.campaignWordsForCategory(category), params, seed, Language.fillFor(lang), assist),
+                            factory = GameViewModelFactory(container.words.thematicWordsForCategory(category), params, seed, Language.fillFor(lang), assist),
                         )
                         GameScreen(
                             viewModel = vm,
@@ -409,7 +443,7 @@ class MainActivity : ComponentActivity() {
                             colorblind = colorblind,
                             sounds = container.sounds,
                             sound = sound,
-                            wordHints = container.words.wordHintsForCategory(category),
+                            wordHints = container.words.thematicHintsForCategory(category),
                             bibleHint = bankBible(category).bibleHint,
                             bibleReference = bankBible(category).reference,
                             onReadBible = openBible,

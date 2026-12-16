@@ -1,0 +1,435 @@
+{
+  "version": 2,
+  "worlds": {
+    "creacion": {
+      "reflection": "Dios hizo la luz y el cielo, y plantó un huerto.",
+      "scenes": [
+        {
+          "id": "creacion-1",
+          "word": "LUZ",
+          "words": [
+            "LUNAS",
+            "UVA",
+            "ZARZAS"
+          ],
+          "clue": "¿Qué aparece cuando Dios dice «Sea la luz»?",
+          "ref": "Génesis 1:3"
+        },
+        {
+          "id": "creacion-2",
+          "word": "CIELO",
+          "words": [
+            "CAMPO",
+            "ISLAS",
+            "EDEN",
+            "LUNAS",
+            "OLIVO"
+          ],
+          "clue": "¿Cómo llamó Dios a la expansión que separó las aguas?",
+          "ref": "Génesis 1:8"
+        },
+        {
+          "id": "creacion-3",
+          "word": "HUERTO",
+          "words": [
+            "HOJAS",
+            "UVA",
+            "EDEN",
+            "RIOS",
+            "TIERRA",
+            "OLIVO"
+          ],
+          "clue": "¿Qué lugar plantó Dios en Edén?",
+          "ref": "Génesis 2:8"
+        }
+      ]
+    },
+    "origenes": {
+      "reflection": "Adán y Eva tuvieron a Abel, que fue pastor de ovejas.",
+      "scenes": [
+        {
+          "id": "origenes-1",
+          "word": "ADAN",
+          "words": [
+            "ARBOL",
+            "DIJO",
+            "AIRE",
+            "NUBES"
+          ],
+          "clue": "¿Quién le puso nombre a los animales?",
+          "ref": "Génesis 2:19–20"
+        },
+        {
+          "id": "origenes-2",
+          "word": "EVA",
+          "words": [
+            "EDEN",
+            "VIDA",
+            "ARBOL"
+          ],
+          "clue": "¿Qué nombre le dio Adán a su mujer?",
+          "ref": "Génesis 3:20"
+        },
+        {
+          "id": "origenes-3",
+          "word": "ABEL",
+          "words": [
+            "ALTAR",
+            "BUEN",
+            "EDEN",
+            "LABRAR"
+          ],
+          "clue": "¿Cuál de los hijos de Adán y Eva fue pastor de ovejas?",
+          "ref": "Génesis 4:2"
+        }
+      ]
+    },
+    "diluvio": {
+      "reflection": "Noé entró en el arca y, cuando bajaban las aguas, envió una paloma.",
+      "scenes": [
+        {
+          "id": "diluvio-1",
+          "word": "NOE",
+          "words": [
+            "NUBE",
+            "OLIVO",
+            "ENTRAR"
+          ],
+          "clue": "¿Quién recibió la orden de construir un arca?",
+          "ref": "Génesis 6:13–14"
+        },
+        {
+          "id": "diluvio-2",
+          "word": "ARCA",
+          "words": [
+            "AGUAS",
+            "RAMA",
+            "CUERVO",
+            "AVES"
+          ],
+          "clue": "¿Cómo se llama la embarcación que construyó Noé?",
+          "ref": "Génesis 6:14"
+        },
+        {
+          "id": "diluvio-3",
+          "word": "PALOMA",
+          "words": [
+            "PALMAS",
+            "AGUAS",
+            "LLUVIA",
+            "OLIVO",
+            "MONTE",
+            "ARCA"
+          ],
+          "clue": "¿Qué ave llevó una hoja de olivo a Noé?",
+          "ref": "Génesis 8:11"
+        }
+      ]
+    },
+    "patriarcas": {
+      "reflection": "Sara fue madre de Isaac, e Isaac fue padre de Jacob.",
+      "scenes": [
+        {
+          "id": "patriarcas-1",
+          "word": "SARA",
+          "words": [
+            "SIERVA",
+            "ABRAM",
+            "RISA",
+            "AJUAR"
+          ],
+          "clue": "¿Cómo pasó a llamarse Sarai?",
+          "ref": "Génesis 17:15"
+        },
+        {
+          "id": "patriarcas-2",
+          "word": "ISAAC",
+          "words": [
+            "ISMAEL",
+            "SARA",
+            "ABRAM",
+            "ALTAR",
+            "CABRAS"
+          ],
+          "clue": "¿Cómo se llamó el hijo de Abraham y Sara?",
+          "ref": "Génesis 21:3"
+        },
+        {
+          "id": "patriarcas-3",
+          "word": "JACOB",
+          "words": [
+            "JURAR",
+            "ABUELO",
+            "CAMPO",
+            "OVEJAS",
+            "BETEL"
+          ],
+          "clue": "¿Quién soñó con una escalera que llegaba al cielo?",
+          "ref": "Génesis 28:10–12"
+        }
+      ]
+    },
+    "exodo": {
+      "reflection": "Moisés guio a Israel, que recibió maná y las tablas del pacto.",
+      "scenes": [
+        {
+          "id": "exodo-1",
+          "word": "MOISES",
+          "words": [
+            "MIMBRE",
+            "OVEJAS",
+            "ISRAEL",
+            "SINAI",
+            "EGIPTO",
+            "SENDA"
+          ],
+          "clue": "¿A quién llamó Dios desde la zarza?",
+          "ref": "Éxodo 3:4"
+        },
+        {
+          "id": "exodo-2",
+          "word": "MANA",
+          "words": [
+            "MIGAS",
+            "ARENA",
+            "NUBES",
+            "ALBA"
+          ],
+          "clue": "¿Qué nombre dieron los israelitas al alimento que hallaron en el desierto?",
+          "ref": "Éxodo 16:31"
+        },
+        {
+          "id": "exodo-3",
+          "word": "TABLAS",
+          "words": [
+            "TIENDA",
+            "ALTAR",
+            "BASTON",
+            "LADERA",
+            "ARENA",
+            "SINAI"
+          ],
+          "clue": "¿En qué se escribieron las palabras que Moisés recibió?",
+          "ref": "Éxodo 31:18"
+        }
+      ]
+    },
+    "infancia": {
+      "reflection": "En Belén, María envolvió al niño Jesús en un pañal y lo acostó en un pesebre.",
+      "scenes": [
+        {
+          "id": "infancia-1",
+          "word": "MARIA",
+          "words": [
+            "MADRE",
+            "ANGEL",
+            "REYES",
+            "ISRAEL",
+            "ANA"
+          ],
+          "clue": "¿Quién recibió la visita del ángel Gabriel en Nazaret?",
+          "ref": "Lucas 1:26–27"
+        },
+        {
+          "id": "infancia-2",
+          "word": "BELEN",
+          "words": [
+            "BURRO",
+            "ESTAR",
+            "LEY",
+            "ESTELA",
+            "NINO"
+          ],
+          "clue": "¿En qué pueblo nació Jesús?",
+          "ref": "Lucas 2:4–7"
+        },
+        {
+          "id": "infancia-3",
+          "word": "PANAL",
+          "words": [
+            "PASTOR",
+            "ANGEL",
+            "NINO",
+            "ANA",
+            "LUZ"
+          ],
+          "clue": "¿En qué envolvió María al niño Jesús al acostarlo?",
+          "ref": "Lucas 2:7"
+        }
+      ]
+    },
+    "ensenanzas": {
+      "reflection": "Jesús habló del pan, de la roca y del perdón.",
+      "scenes": [
+        {
+          "id": "ensenanzas-1",
+          "word": "PAN",
+          "words": [
+            "PESCA",
+            "AYUNO",
+            "NOCHE"
+          ],
+          "clue": "¿De qué alimento dice Jesús que él es el de vida?",
+          "ref": "Juan 6:35"
+        },
+        {
+          "id": "ensenanzas-2",
+          "word": "ROCA",
+          "words": [
+            "RIOS",
+            "OIR",
+            "CASA",
+            "ARENA"
+          ],
+          "clue": "¿Sobre qué construyó su casa la persona prudente?",
+          "ref": "Mateo 7:24"
+        },
+        {
+          "id": "ensenanzas-3",
+          "word": "PERDON",
+          "words": [
+            "PADRE",
+            "ERROR",
+            "REZAR",
+            "DEUDAS",
+            "ORAR",
+            "NORMA"
+          ],
+          "clue": "¿Qué pedimos por nuestras faltas en la oración que enseñó Jesús?",
+          "ref": "Mateo 6:12"
+        }
+      ]
+    },
+    "amigos": {
+      "reflection": "Pedro, Marta y Tomás conocieron de cerca a Jesús.",
+      "scenes": [
+        {
+          "id": "amigos-1",
+          "word": "PEDRO",
+          "words": [
+            "PESCA",
+            "ECHAR",
+            "DUDAR",
+            "REDES",
+            "OVEJAS"
+          ],
+          "clue": "¿A cuál pescador llamó Jesús también Cefas?",
+          "ref": "Juan 1:42"
+        },
+        {
+          "id": "amigos-2",
+          "word": "MARTA",
+          "words": [
+            "MESAS",
+            "AGUA",
+            "RECADO",
+            "TAREA",
+            "AMIGA"
+          ],
+          "clue": "¿Quién recibió a Jesús en su casa y se ocupó en servir?",
+          "ref": "Lucas 10:38–40"
+        },
+        {
+          "id": "amigos-3",
+          "word": "TOMAS",
+          "words": [
+            "TOCAR",
+            "OIR",
+            "MANOS",
+            "AMIGOS",
+            "SENAL"
+          ],
+          "clue": "¿Qué discípulo quiso ver las heridas de Jesús?",
+          "ref": "Juan 20:24–25"
+        }
+      ]
+    },
+    "resurreccion": {
+      "reflection": "La tumba quedó vacía: camino a Emaús encontraron a Jesús con vida.",
+      "scenes": [
+        {
+          "id": "resurreccion-1",
+          "word": "TUMBA",
+          "words": [
+            "TIERRA",
+            "UNGIR",
+            "MUJER",
+            "BUSCAR",
+            "ALBA"
+          ],
+          "clue": "Al amanecer, las mujeres hallaron vacío el lugar donde habían sepultado a Jesús. ¿Cómo se llama ese lugar?",
+          "ref": "Lucas 24:1–3"
+        },
+        {
+          "id": "resurreccion-2",
+          "word": "EMAUS",
+          "words": [
+            "ENTRAR",
+            "MESA",
+            "ANDAR",
+            "UVAS",
+            "SENDA"
+          ],
+          "clue": "¿A qué pueblo iban los dos discípulos que encontraron a Jesús?",
+          "ref": "Lucas 24:13–15"
+        },
+        {
+          "id": "resurreccion-3",
+          "word": "VIDA",
+          "words": [
+            "VIVO",
+            "IRSE",
+            "DIJO",
+            "AMEN"
+          ],
+          "clue": "Jesús dice que él es la resurrección y la ¿qué?",
+          "ref": "Juan 11:25"
+        }
+      ]
+    },
+    "comunidad": {
+      "reflection": "Lidia recibió a Pablo en casa; Pablo y Silas cantaron en la cárcel.",
+      "scenes": [
+        {
+          "id": "comunidad-1",
+          "word": "LIDIA",
+          "words": [
+            "LANAS",
+            "ISRAEL",
+            "DECIR",
+            "IRSE",
+            "AGUA"
+          ],
+          "clue": "¿Cómo se llamaba la comerciante de púrpura que escuchó a Pablo?",
+          "ref": "Hechos 16:14"
+        },
+        {
+          "id": "comunidad-2",
+          "word": "PABLO",
+          "words": [
+            "PRESO",
+            "AMIGO",
+            "BARCO",
+            "LIDIA",
+            "ORAR"
+          ],
+          "clue": "¿Quién oraba y cantaba con Silas en la cárcel?",
+          "ref": "Hechos 16:25"
+        },
+        {
+          "id": "comunidad-3",
+          "word": "SILAS",
+          "words": [
+            "SOCIO",
+            "IRSE",
+            "LIBRE",
+            "AMIGO",
+            "SISMO"
+          ],
+          "clue": "¿Quién estaba con Pablo cuando tembló la cárcel?",
+          "ref": "Hechos 16:25–26"
+        }
+      ]
+    }
+  }
+}

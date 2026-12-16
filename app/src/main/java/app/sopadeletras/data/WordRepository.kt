@@ -25,6 +25,10 @@ data class FreeMysteryChallenge(
     val mystery: MysteryEntry,
 )
 
+data class MysteryScene(val id: String, val words: List<String>, val mystery: MysteryEntry)
+
+data class MysteryJourney(val reflection: String, val scenes: List<MysteryScene>)
+
 data class CampaignLevelData(
     val level: Int,
     val world: Int,
@@ -96,6 +100,58 @@ class WordRepository(private val context: Context) {
         requireNotNull(freeMysteryLayouts[category to size]) {
             "No existe el misterio $size×$size para esta categoría"
         }
+
+    private val thematicWords: Map<String, Map<String, BiblicalWordHint>> by lazy {
+        val worlds = readV2("thematic_words_v2.json")
+        require(worlds.keys().asSequence().toSet() == CAMPAIGN_BANK_IDS.toSet())
+        CAMPAIGN_BANK_IDS.associateWith { category ->
+            val entries = worlds.getJSONArray(category)
+            val hints = (0 until entries.length()).map { i ->
+                val row = entries.getJSONObject(i)
+                BiblicalWordHint(row.getString("word"), row.getString("clue"), row.getString("ref"))
+            }
+            require(hints.isNotEmpty() && hints.map { it.word }.toSet().size == hints.size)
+            hints.associateBy { it.word }
+        }
+    }
+
+    private val mysteryJourneys: Map<String, MysteryJourney> by lazy {
+        val worlds = readV2("mystery_journey_v2.json")
+        require(worlds.keys().asSequence().toSet() == CAMPAIGN_BANK_IDS.toSet())
+        CAMPAIGN_BANK_IDS.associateWith { category ->
+            val journey = worlds.getJSONObject(category)
+            val rows = journey.getJSONArray("scenes")
+            MysteryJourney(journey.getString("reflection"), (0 until rows.length()).map { i ->
+                val row = rows.getJSONObject(i)
+                val words = row.getJSONArray("words").toStringList()
+                val answer = row.getString("word")
+                require(words.all { it.matches(Regex("[A-Z]{3,6}")) })
+                require(words.size == words.toSet().size)
+                require(words.none { w -> words.any { it != w && w in it } })
+                require(words.joinToString("") { it.first().toString() } == answer)
+                MysteryScene(row.getString("id"), words, MysteryEntry(answer, row.getString("clue"), row.getString("ref")))
+            })
+        }.also { journeys ->
+            val scenes = journeys.values.flatMap { it.scenes }
+            require(journeys.values.all { it.scenes.size == 3 && it.reflection.isNotBlank() })
+            require(scenes.distinctBy { it.id }.size == scenes.size)
+            require(scenes.distinctBy { it.mystery.word }.size == scenes.size)
+        }
+    }
+
+    private fun readV2(asset: String): JSONObject {
+        val text = context.assets.open("campaign/es-ES/$asset").bufferedReader(Charsets.UTF_8).use { it.readText() }
+        return JSONObject(text).let { root ->
+            require(root.getInt("version") == 2)
+            root.getJSONObject("worlds")
+        }
+    }
+
+    fun loadMysteryJourney(category: String): MysteryJourney = mysteryJourneys.getValue(category)
+
+    fun thematicWordsForCategory(category: String): List<String> = thematicHintsForCategory(category).keys.toList()
+
+    fun thematicHintsForCategory(category: String): Map<String, BiblicalWordHint> = thematicWords.getValue(category)
 
     fun loadCampaignLevel(level: Int): CampaignLevelData =
         requireNotNull(campaignLevels[level]) { "Nivel fuera del catálogo: $level" }
