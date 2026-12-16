@@ -138,9 +138,10 @@ fun GameScreen(
         if (state.paused) viewModel.resume() else viewModel.pause()
     }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(lifecycle) {
+    DisposableEffect(lifecycle, viewModel) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) viewModel.onAppBackground()
+            if (event == Lifecycle.Event.ON_RESUME) viewModel.setBibleReading(false)
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
@@ -253,7 +254,7 @@ fun GameScreen(
                 BiblicalHintDialog(
                     clue = wordHint?.clue ?: bibleHint,
                     reference = targetReference,
-                    onRead = { showBibleHint = false; viewModel.pause(); onReadBible(targetReference) },
+                    onRead = { showBibleHint = false; viewModel.setBibleReading(true); onReadBible(targetReference) },
                     onDismiss = { showBibleHint = false; onTutorialAction() },
                 )
             }

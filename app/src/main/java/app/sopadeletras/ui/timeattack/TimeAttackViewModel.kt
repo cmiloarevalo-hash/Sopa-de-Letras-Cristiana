@@ -37,6 +37,7 @@ data class TimeAttackUiState(
     val lastFoundElapsed: Int? = null,
     val bonusVisible: Boolean = false,
     val paused: Boolean = false,
+    val readingBible: Boolean = false,
     val finished: Boolean = false,
 )
 
@@ -150,9 +151,13 @@ class TimeAttackViewModel(
         _state.update { it.copy(paused = false) }
     }
 
+    fun setBibleReading(open: Boolean) {
+        _state.update { it.copy(readingBible = open) }
+    }
+
     fun onAppBackground() {
         val current = _state.value
-        if (!current.paused && !current.finished) pause()
+        if (!current.readingBible && !current.paused && !current.finished) pause()
     }
 
     fun restart(duration: Int, newSeed: Long) {

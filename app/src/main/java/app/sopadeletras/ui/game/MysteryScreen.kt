@@ -63,7 +63,6 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.sopadeletras.ui.components.AdaptiveGameScaffold
 import app.sopadeletras.ui.components.HintButton
-import app.sopadeletras.ui.components.BiblicalHintDialog
 import app.sopadeletras.data.BiblicalWordHint
 import app.sopadeletras.core.mysteryLetterSlots
 import app.sopadeletras.ui.components.LetterGrid
@@ -125,7 +124,6 @@ fun MysteryScreen(
     var pop by remember { mutableStateOf(setOf<Int>()) }
     val popAnim = remember { Animatable(0f) }
     var showVictory by remember { mutableStateOf(state.victory) }
-    var showBibleHint by remember { mutableStateOf(false) }
     var winReported by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
@@ -244,7 +242,7 @@ fun MysteryScreen(
                     directionAssist = viewModel.assist,
                     animationsEnabled = animationsEnabled,
                     hintCell = state.hintCell,
-                    highlightCells = if (state.revealed) mystery?.cells?.toSet() ?: emptySet() else emptySet(),
+                    highlightCells = if (state.revealed) mystery?.cells?.toSet().orEmpty() else state.hintPath,
                     letterScale = letterScale,
                     colorblind = colorblind,
                     onSelectionChange = viewModel::onSelectionChange,
@@ -281,11 +279,18 @@ fun MysteryScreen(
                         hintsLeft = MAX_HINTS - state.hintsUsed,
                         onClick = {
                             viewModel.useHint()
-                            if (viewModel.state.value.hintWord != null) showBibleHint = true
                         },
                         modifier = Modifier.weight(1f),
                     )
                     SecondaryButton(text = "Pausa", onClick = viewModel::pause, modifier = Modifier.weight(1f))
+                }
+                if (state.hintPath.isNotEmpty()) {
+                    val guidance = when (state.hintsUsed) {
+                        1 -> "Pista 1: empieza en la casilla marcada."
+                        2 -> "Pista 2: sigue la dirección de las dos casillas marcadas."
+                        else -> "Pista 3: sigue el camino marcado para encontrar una palabra del tablero."
+                    }
+                    Text(guidance, fontFamily = Figtree, fontSize = 13.sp, color = colors.text)
                 }
                 PrimaryButton(text = "Adivinar", onClick = viewModel::openSheet)
             }
@@ -310,16 +315,6 @@ fun MysteryScreen(
                     onPrimary = onNext,
                     onSecondary = onExit,
                     reflection = winReflection,
-                )
-            }
-            if (showBibleHint && mystery != null) {
-                val wordHint = wordHints[state.hintWord]
-                val targetReference = wordHint?.reference ?: mysteryReference
-                BiblicalHintDialog(
-                    clue = wordHint?.clue ?: mystery.clue,
-                    reference = targetReference,
-                    onRead = { showBibleHint = false; viewModel.setBibleReading(true); onReadBible(targetReference) },
-                    onDismiss = { showBibleHint = false },
                 )
             }
             if (state.sheetOpen && mystery != null) {
@@ -513,7 +508,7 @@ private fun GuessSheet(
                 modifier = Modifier.fillMaxWidth()
                     .clip(RoundedCornerShape(10.dp))
                     .background(colors.cell.copy(alpha = 0.40f))
-                    .clickable(role = Role.Button) { onDismiss(); onReadBible() }
+                    .clickable(role = Role.Button, onClick = onReadBible)
                     .padding(horizontal = 10.dp, vertical = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {

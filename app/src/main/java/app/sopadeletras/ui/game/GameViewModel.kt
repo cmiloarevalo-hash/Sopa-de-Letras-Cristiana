@@ -29,6 +29,7 @@ data class GameUiState(
     val hintWord: String? = null,
     val elapsed: Int = 0,
     val paused: Boolean = false,
+    val readingBible: Boolean = false,
     val victory: Boolean = false,
     val timedOut: Boolean = false,
 )
@@ -67,7 +68,7 @@ class GameViewModel(
             while (true) {
                 delay(1000)
                 _state.update { current ->
-                    if (current.paused || current.victory || current.timedOut) return@update current
+                    if (current.readingBible || current.paused || current.victory || current.timedOut) return@update current
                     val elapsed = current.elapsed + 1
                     if (timeLimit != null && elapsed >= timeLimit) {
                         current.copy(elapsed = elapsed, selected = emptyList(), timedOut = true)
@@ -135,9 +136,13 @@ class GameViewModel(
         _state.update { it.copy(paused = false) }
     }
 
+    fun setBibleReading(open: Boolean) {
+        _state.update { it.copy(readingBible = open) }
+    }
+
     fun onAppBackground() {
         val current = _state.value
-        if (!current.paused && !current.victory && current.found.isNotEmpty()) pause()
+        if (!current.readingBible && !current.paused && !current.victory && current.found.isNotEmpty()) pause()
     }
 
     fun restart(newSeed: Long) {
