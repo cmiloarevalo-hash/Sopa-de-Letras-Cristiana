@@ -99,6 +99,20 @@ fun NewGameScreen(
         SetupMode.MYSTERY -> "Palabra misteriosa"
     }
 
+    fun start(selectedCategory: String) {
+        scope.launch {
+            container.settings.setBoardSize(size)
+            container.settings.setCategoryId(selectedCategory)
+            if (mode == SetupMode.FREE) container.settings.setDifficulty(difficulty)
+            if (mode == SetupMode.TIME) container.settings.setTimeAttackDuration(duration)
+        }
+        when (mode) {
+            SetupMode.FREE -> onStartFree(size, selectedCategory, difficulty)
+            SetupMode.TIME -> onStartTime(size, selectedCategory, duration)
+            SetupMode.MYSTERY -> onStartMystery(size, selectedCategory)
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -148,6 +162,9 @@ fun NewGameScreen(
         }
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             SectionLabel("CATEGORÍA")
+            if (mode == SetupMode.FREE) {
+                Text("Toca un tema para jugar.", fontFamily = Figtree, fontSize = 13.sp, color = colors.mute)
+            }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 for (row in categories.chunked(2)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -163,7 +180,10 @@ fun NewGameScreen(
                                 },
                                 colorIndex = categories.indexOf(cat),
                                 selected = cat.id == category,
-                                onClick = { category = cat.id },
+                                onClick = {
+                                    category = cat.id
+                                    if (mode == SetupMode.FREE) start(cat.id)
+                                },
                                 modifier = Modifier.weight(1f),
                             )
                         }
@@ -175,22 +195,9 @@ fun NewGameScreen(
             }
         }
         Spacer(Modifier.weight(1f))
-        PrimaryButton(
-            text = "Comenzar",
-            onClick = {
-                scope.launch {
-                    container.settings.setBoardSize(size)
-                    container.settings.setCategoryId(category)
-                    if (mode == SetupMode.FREE) container.settings.setDifficulty(difficulty)
-                    if (mode == SetupMode.TIME) container.settings.setTimeAttackDuration(duration)
-                }
-                when (mode) {
-                    SetupMode.FREE -> onStartFree(size, category, difficulty)
-                    SetupMode.TIME -> onStartTime(size, category, duration)
-                    SetupMode.MYSTERY -> onStartMystery(size, category)
-                }
-            },
-        )
+        if (mode != SetupMode.FREE) {
+            PrimaryButton(text = "Comenzar", onClick = { start(category) })
+        }
     }
 }
 

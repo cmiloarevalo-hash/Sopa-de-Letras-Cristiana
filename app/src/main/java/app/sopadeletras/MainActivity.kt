@@ -440,7 +440,7 @@ class MainActivity : ComponentActivity() {
                                         round++
                                     }) { androidx.compose.material3.Text("Repetir tema") }
                                     androidx.compose.material3.TextButton(onClick = { nav.popBackStack() }) {
-                                        androidx.compose.material3.Text("Volver")
+                                        androidx.compose.material3.Text("Cambiar tema")
                                     }
                                 }
                             } else {
@@ -457,7 +457,9 @@ class MainActivity : ComponentActivity() {
                                         title = bank.name,
                                         subtitle = "Juego libre · $size×$size · ${difficultyLabel(difficulty)}",
                                         onExit = { nav.popBackStack() },
-                                        winPrimaryLabel = if (hasNext) "Siguiente" else "Repetir tema",
+                                        winTitle = "Tablero completado",
+                                        winPrimaryLabel = if (hasNext) "Otra sopa" else "Repetir tema",
+                                        winSecondaryLabel = "Cambiar tema",
                                         winExtraLine = if (hasNext) null else "No quedan suficientes palabras nuevas para este tablero.",
                                         onNext = {
                                             previous = if (hasNext) played else emptySet()
