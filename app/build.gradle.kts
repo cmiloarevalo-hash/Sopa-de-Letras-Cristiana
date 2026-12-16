@@ -46,8 +46,8 @@ android {
     buildTypes {
         debug {
             // Test-only identity; no release credentials or distribution change.
-            applicationIdSuffix = ".debug"
-            versionNameSuffix = "-candidate-dev"
+            applicationIdSuffix = ".a8prueba"
+            versionNameSuffix = "-prueba-a8"
         }
         release {
             isMinifyEnabled = true
