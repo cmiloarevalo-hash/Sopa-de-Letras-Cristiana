@@ -10,10 +10,11 @@ class BiblicalHintUxTest {
         val source = File("src/main/java/app/sopadeletras/ui/game/MysteryScreen.kt")
             .readText(Charsets.UTF_8)
         assertTrue(source.contains(".clickable(role = Role.Button, onClick = onReadBible)"))
-        assertTrue(source.contains("onReadBible = { viewModel.pause(); onReadBible(mysteryReference) }"))
+        assertTrue(source.contains("onReadBible = { viewModel.setBibleReading(true); onReadBible(mysteryReference) }"))
         assertFalse(source.contains("Leer pista y Biblia RV1909"))
         assertTrue(source.contains("if (answerLength >= 8) 26.dp else 30.dp"))
-        assertTrue(source.contains(".clickable(role = Role.Button) { onDismiss(); onReadBible() }"))
+        assertTrue(source.contains("Lifecycle.Event.ON_RESUME) viewModel.setBibleReading(false)"))
+        assertTrue(source.contains("Pista 3: sigue el camino marcado"))
     }
 
     @Test fun verseReferenceIsAnActionNotJustYellowText() {

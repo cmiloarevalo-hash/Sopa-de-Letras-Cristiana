@@ -25,6 +25,7 @@ data class MysteryUiState(
     val found: Map<String, Int> = emptyMap(),
     val hintsUsed: Int = 0,
     val hintCell: Int? = null,
+    val hintPath: Set<Int> = emptySet(),
     val hintWord: String? = null,
     val elapsed: Int = 0,
     val paused: Boolean = false,
@@ -38,6 +39,12 @@ data class MysteryUiState(
 ) {
     val timerRunning: Boolean get() = !paused && !victory && !sheetOpen && !readingBible
     val pauseOnBackground: Boolean get() = !readingBible && !paused && !victory && found.isNotEmpty()
+}
+
+internal fun mysteryWordHintPath(cells: List<Int>, stage: Int): List<Int> = when (stage) {
+    1 -> cells.take(1)
+    2 -> cells.take(2)
+    else -> cells
 }
 
 class MysteryViewModel(
@@ -108,6 +115,7 @@ class MysteryViewModel(
                     selected = emptyList(),
                     found = found,
                     hintCell = null,
+                    hintPath = emptySet(),
                     hintWord = null,
                     revealed = found.size == it.puzzle.words.size,
                 )
@@ -120,8 +128,9 @@ class MysteryViewModel(
         _state.update { current ->
             if (current.paused || current.victory || current.hintsUsed >= MAX_HINTS) return@update current
             val target = current.puzzle.words.firstOrNull { it.word !in current.found } ?: return@update current
-            val cell = hintTarget(current.puzzle.words, current.found.keys, current.hintsUsed) ?: return@update current
-            current.copy(hintCell = cell, hintWord = target.word, hintsUsed = current.hintsUsed + 1)
+            val stage = current.hintsUsed + 1
+            val path = mysteryWordHintPath(target.cells, stage)
+            current.copy(hintCell = path.firstOrNull(), hintPath = path.toSet(), hintWord = target.word, hintsUsed = stage)
         }
     }
 

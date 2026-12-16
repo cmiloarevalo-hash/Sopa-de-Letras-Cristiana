@@ -162,7 +162,7 @@ fun NewGameScreen(
         }
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             SectionLabel("CATEGORÍA")
-            if (mode == SetupMode.FREE) {
+            run {
                 Text("Toca un tema para jugar.", fontFamily = Figtree, fontSize = 13.sp, color = colors.mute)
             }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -182,7 +182,7 @@ fun NewGameScreen(
                                 selected = cat.id == category,
                                 onClick = {
                                     category = cat.id
-                                    if (mode == SetupMode.FREE) start(cat.id)
+                                    start(cat.id)
                                 },
                                 modifier = Modifier.weight(1f),
                             )
@@ -195,9 +195,7 @@ fun NewGameScreen(
             }
         }
         Spacer(Modifier.weight(1f))
-        if (mode != SetupMode.FREE) {
-            PrimaryButton(text = "Comenzar", onClick = { start(category) })
-        }
+
     }
 }
 

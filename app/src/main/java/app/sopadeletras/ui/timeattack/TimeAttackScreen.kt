@@ -124,9 +124,10 @@ fun TimeAttackScreen(
         if (state.paused) viewModel.resume() else viewModel.pause()
     }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(lifecycle) {
+    DisposableEffect(lifecycle, viewModel) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) viewModel.onAppBackground()
+            if (event == Lifecycle.Event.ON_RESUME) viewModel.setBibleReading(false)
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
@@ -197,7 +198,6 @@ fun TimeAttackScreen(
                     onClick = {
                         viewModel.useHint()
                         if (viewModel.state.value.hintCell != null) {
-                            viewModel.pause()
                             showBibleHint = true
                         }
                     },
@@ -214,8 +214,8 @@ fun TimeAttackScreen(
             BiblicalHintDialog(
                 clue = wordHint?.clue ?: bibleHint,
                 reference = targetReference,
-                onRead = { showBibleHint = false; onReadBible(targetReference) },
-                onDismiss = { showBibleHint = false; viewModel.resume() },
+                onRead = { showBibleHint = false; viewModel.setBibleReading(true); onReadBible(targetReference) },
+                onDismiss = { showBibleHint = false },
             )
         }
         if (state.bonusVisible) {
