@@ -34,7 +34,11 @@ data class MysteryUiState(
     val sheetOpen: Boolean = false,
     val guessError: String? = null,
     val shakeKey: Int = 0,
-)
+    val readingBible: Boolean = false,
+) {
+    val timerRunning: Boolean get() = !paused && !victory && !sheetOpen && !readingBible
+    val pauseOnBackground: Boolean get() = !readingBible && !paused && !victory && found.isNotEmpty()
+}
 
 class MysteryViewModel(
     private val bankWords: List<String>,
@@ -69,7 +73,7 @@ class MysteryViewModel(
             while (true) {
                 delay(1000)
                 _state.update { current ->
-                    if (current.paused || current.victory || current.sheetOpen) current
+                    if (!current.timerRunning) current
                     else current.copy(elapsed = current.elapsed + 1)
                 }
             }
@@ -159,9 +163,13 @@ class MysteryViewModel(
         _state.update { it.copy(paused = false) }
     }
 
+    fun setBibleReading(open: Boolean) {
+        _state.update { it.copy(readingBible = open) }
+    }
+
     fun onAppBackground() {
         val current = _state.value
-        if (!current.paused && !current.victory && current.found.isNotEmpty()) pause()
+        if (current.pauseOnBackground) pause()
     }
 
     fun restart(newSeed: Long) {

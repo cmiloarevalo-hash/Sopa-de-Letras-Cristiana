@@ -124,7 +124,7 @@ fun MysteryScreen(
 
     var pop by remember { mutableStateOf(setOf<Int>()) }
     val popAnim = remember { Animatable(0f) }
-    var showVictory by remember { mutableStateOf(false) }
+    var showVictory by remember { mutableStateOf(state.victory) }
     var showBibleHint by remember { mutableStateOf(false) }
     var winReported by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
@@ -176,9 +176,10 @@ fun MysteryScreen(
         if (state.paused) viewModel.resume() else viewModel.pause()
     }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(lifecycle) {
+    DisposableEffect(lifecycle, viewModel) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) viewModel.onAppBackground()
+            if (event == Lifecycle.Event.ON_RESUME) viewModel.setBibleReading(false)
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
@@ -193,7 +194,7 @@ fun MysteryScreen(
                 revealedLetters = mysterySlots.count { it != null },
                 visibleSlots = mysterySlots,
                 reference = mysteryReference,
-                onReadBible = { viewModel.pause(); onReadBible(mysteryReference) },
+                onReadBible = { viewModel.setBibleReading(true); onReadBible(mysteryReference) },
             )
         }
     }
@@ -313,7 +314,7 @@ fun MysteryScreen(
                 BiblicalHintDialog(
                     clue = wordHint?.clue ?: mystery.clue,
                     reference = targetReference,
-                    onRead = { showBibleHint = false; viewModel.pause(); onReadBible(targetReference) },
+                    onRead = { showBibleHint = false; viewModel.setBibleReading(true); onReadBible(targetReference) },
                     onDismiss = { showBibleHint = false },
                 )
             }
@@ -321,7 +322,7 @@ fun MysteryScreen(
                 GuessSheet(
                     clue = mystery.clue,
                     reference = mysteryReference,
-                    onReadBible = { viewModel.pause(); onReadBible(mysteryReference) },
+                    onReadBible = { viewModel.setBibleReading(true); onReadBible(mysteryReference) },
                     answerLength = mystery.word.length,
                     error = state.guessError,
                     shakeKey = state.shakeKey,
