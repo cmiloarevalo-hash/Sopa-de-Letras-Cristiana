@@ -7,7 +7,7 @@ import java.util.Locale
 
 data class BibleBook(val id: String, val name: String, val chapters: Int)
 data class BibleVerse(val number: Int, val text: String)
-data class BibleLocation(val bookId: String, val chapter: Int, val verse: Int = 1)
+data class BibleLocation(val bookId: String, val chapter: Int, val verse: Int = 1, val endVerse: Int? = null)
 
 /** Texto original de dominio público RV1909, paquete offline desde eBible.org. */
 class BibleRepository(private val context: Context) {
@@ -33,20 +33,25 @@ class BibleRepository(private val context: Context) {
             .map { BibleVerse(it, verses.getString(it.toString())) }.toList()
     }
 
-    fun locationFor(reference: String?): BibleLocation {
+    fun locationFor(reference: String?): BibleLocation = parseBibleLocation(reference, books)
+}
+
+internal fun parseBibleLocation(reference: String?, books: List<BibleBook>): BibleLocation {
         if (reference.isNullOrBlank()) return BibleLocation("GEN", 1)
-        val match = Regex("""^(.+?)\s+(\d+)(?::(\d+))?""")
+        val match = Regex("""^(.+?)\s+(\d+)(?:\s*:\s*(\d+)(?:\s*[-\p{Pd}\u2212]\s*(\d+)(?!\d|\s*:))?)?""")
             .find(reference.substringBefore(';').trim()) ?: return BibleLocation("GEN", 1)
         val requested = normalize(match.groupValues[1])
         val book = books.firstOrNull {
             val name = normalize(it.name)
             name == requested || name.removePrefix("san ") == requested
         } ?: return BibleLocation("GEN", 1)
-        return BibleLocation(book.id, (match.groupValues[2].toIntOrNull() ?: 1).coerceIn(1, book.chapters), (match.groupValues[3].toIntOrNull() ?: 1).coerceAtLeast(1))
-    }
+        val chapter = (match.groupValues[2].toIntOrNull() ?: 1).coerceIn(1, book.chapters)
+        val first = (match.groupValues[3].toIntOrNull() ?: 1).coerceAtLeast(1)
+        val end = match.groupValues[4].toIntOrNull()?.takeIf { it > first }
+        return BibleLocation(book.id, chapter, first, end)
+}
 
-    private fun normalize(text: String): String =
+private fun normalize(text: String): String =
         Normalizer.normalize(text.lowercase(Locale.ROOT), Normalizer.Form.NFD)
             .replace(Regex("\\p{M}+"), "").replace(Regex("\\s+"), " ").trim()
-}
 

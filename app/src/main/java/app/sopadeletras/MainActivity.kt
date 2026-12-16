@@ -99,7 +99,8 @@ class MainActivity : ComponentActivity() {
                 val bibleRepository = remember { BibleRepository(applicationContext) }
                 val openBible: (String) -> Unit = { ref ->
                     val loc = bibleRepository.locationFor(ref)
-                    nav.navigate("bible/" + loc.bookId + "/" + loc.chapter + "/" + loc.verse)
+                    val end = loc.endVerse?.let { "?endVerse=$it" }.orEmpty()
+                    nav.navigate("bible/${loc.bookId}/${loc.chapter}/${loc.verse}$end")
                 }
                 val bankBible: (String) -> app.sopadeletras.data.CampaignLevelData = { id ->
                     val index = CAMPAIGN_BANK_IDS.indexOf(id).coerceAtLeast(0)
@@ -144,11 +145,12 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable(
-                        route = "bible/{book}/{chapter}/{verse}",
+                        route = "bible/{book}/{chapter}/{verse}?endVerse={endVerse}",
                         arguments = listOf(
                             navArgument("book") { type = NavType.StringType },
                             navArgument("chapter") { type = NavType.IntType },
                             navArgument("verse") { type = NavType.IntType },
+                            navArgument("endVerse") { type = NavType.IntType; defaultValue = 0 },
                         ),
                     ) { entry ->
                         BibleScreen(
@@ -156,6 +158,7 @@ class MainActivity : ComponentActivity() {
                             initialBook = entry.arguments?.getString("book") ?: "GEN",
                             initialChapter = entry.arguments?.getInt("chapter") ?: 1,
                             initialVerse = entry.arguments?.getInt("verse") ?: 1,
+                            initialEndVerse = entry.arguments?.getInt("endVerse")?.takeIf { it > 0 },
                         )
                     }
                     composable("settings") {

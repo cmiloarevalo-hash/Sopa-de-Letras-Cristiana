@@ -40,7 +40,7 @@ import app.sopadeletras.ui.theme.Figtree
 import app.sopadeletras.ui.theme.LocalSopaColors
 
 @Composable
-fun BibleScreen(onBack: () -> Unit, initialBook: String = "GEN", initialChapter: Int = 1, initialVerse: Int = 1) {
+fun BibleScreen(onBack: () -> Unit, initialBook: String = "GEN", initialChapter: Int = 1, initialVerse: Int = 1, initialEndVerse: Int? = null) {
     val colors = LocalSopaColors.current
     val context = LocalContext.current
     val bible = remember(context) { BibleRepository(context) }
@@ -54,6 +54,7 @@ fun BibleScreen(onBack: () -> Unit, initialBook: String = "GEN", initialChapter:
     val book = bible.books.first { it.id == bookId }
     val verses = remember(bookId, chapter) { bible.verses(bookId, chapter) }
     val readerList = rememberLazyListState()
+    val rangeEnd = initialEndVerse?.takeIf { bookId == initialBook && chapter == initialChapter && it > initialVerse }
     LaunchedEffect(bookId, chapter, initialVerse) {
         val index = if (bookId == initialBook && chapter == initialChapter) {
             verses.indexOfFirst { it.number >= initialVerse }.coerceAtLeast(0)
@@ -98,9 +99,18 @@ fun BibleScreen(onBack: () -> Unit, initialBook: String = "GEN", initialChapter:
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.text, disabledContentColor = colors.mute),
             ) { Text("Siguiente") }
         }
+        if (rangeEnd != null) {
+            Text("Pasaje: ${book.name} $chapter:$initialVerse–$rangeEnd",
+                fontFamily = Bricolage, fontWeight = FontWeight.Bold, color = colors.text)
+        }
         LazyColumn(modifier = Modifier.weight(1f), state = readerList, verticalArrangement = Arrangement.spacedBy(14.dp)) {
             items(verses, key = { it.number }) { verse ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val highlighted = rangeEnd != null && verse.number in initialVerse..rangeEnd
+                Row(
+                    modifier = if (highlighted) Modifier.fillMaxWidth()
+                        .background(colors.accent.copy(alpha = 0.14f)).padding(6.dp) else Modifier,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     Text(verse.number.toString(), fontFamily = Bricolage,
                         fontWeight = FontWeight.Bold, color = colors.accent)
                     Text(verse.text, fontFamily = Figtree, fontSize = 16.sp,
