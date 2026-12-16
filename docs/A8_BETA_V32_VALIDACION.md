@@ -1,0 +1,7 @@
+# Sopa Cristiana · Prueba A8 — v32
+
+- Artefacto Android beta: `app.sopadeletras.cristiana.a8prueba`; versión 32, fuente `48549004067b895c1c8d1a0cbf6a4619ce06a5e4`, firma del canal de prueba preexistente. SHA-256 APK: `918127774bc56e970dbe11815f416e3df42720a21918b2e33b28ad633760e187`.
+- Entrega privada en Drive; no publicar APK, identificador del archivo privado, tokens ni material de firma. La revisión de Drive conserva el mismo archivo y sus permisos. Sin publicación en tienda ni modificación de `main`.
+- Fuente pública de versión, sin APK ni URL privada: rama `beta-channel`, archivo `version.json`, primera revisión `5b088d8415030eb40927eab4c6d5abf331ec1a73`. El APK beta valida firma y versión y, cuando hay una superior, abre la descarga privada tras tocar **Actualizar**. Android confirma la instalación. No se instala en silencio.
+- Android de laboratorio: un toque inicia cada modo. Juego libre mantuvo CUERVO encontrado tras abrir y volver de la Biblia, sin menú de pausa; Contrarreloj conservó tablero y la cuenta siguió (4:59 a 4:42); Palabra Misteriosa abrió Lucas 1:27 y volvió a la misma escena sin menú. Se verificaron 113 pruebas JVM. Usar respuesta literal del versículo citado en la Biblia incluida, distinguir palabras del tablero de la respuesta y dar tres ayudas progresivas.
+- Futuras betas: mismo package y certificado de firma, código de versión superior, actualizar primero la revisión privada y verificar checksum; solo entonces actualizar el índice firmado. Pendiente prueba física y primer salto real de versión menor a mayor desde el aviso.
