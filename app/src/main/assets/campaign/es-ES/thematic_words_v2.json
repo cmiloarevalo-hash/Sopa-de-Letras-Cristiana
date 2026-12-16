@@ -2,175 +2,1429 @@
   "version": 2,
   "worlds": {
     "creacion": [
-      {"word":"LUZ","ref":"Génesis 1:3","clue":"Lo primero que Dios llamó a aparecer."},
-      {"word":"DÍA","ref":"Génesis 1:5","clue":"Nombre que Dios dio a la parte luminosa."},
-      {"word":"MAR","ref":"Génesis 1:10","clue":"Nombre de las aguas reunidas."},
-      {"word":"SOL","ref":"Génesis 1:16","clue":"Astro mayor que alumbra el día."},
-      {"word":"LUNA","ref":"Génesis 1:16","clue":"Astro menor que alumbra la noche."},
-      {"word":"CIELO","ref":"Génesis 1:8","clue":"Nombre dado a la expansión."},
-      {"word":"TIERRA","ref":"Génesis 1:10","clue":"Nombre que recibió lo seco."},
-      {"word":"HIERBA","ref":"Génesis 1:12","clue":"Vegetación que brota y da semilla."},
-      {"word":"ÁRBOL","ref":"Génesis 1:12","clue":"Planta que da fruto con semilla."},
-      {"word":"PECES","ref":"Génesis 1:26","clue":"Animales del mar encomendados al ser humano."},
-      {"word":"AVES","ref":"Génesis 1:20","clue":"Criaturas que vuelan sobre la tierra."},
-      {"word":"SEMILLA","ref":"Génesis 1:11","clue":"De ella puede crecer una planta."},
-      {"word":"ESTRELLAS","ref":"Génesis 1:16","clue":"Luces que aparecen junto con las dos lumbreras."},
-      {"word":"LUMBRERAS","ref":"Génesis 1:14","clue":"Sirven para señalar días y tiempos."},
-      {"word":"REPOSO","ref":"Génesis 2:2–3","clue":"Lo que hizo Dios en el séptimo día."}
+      {
+        "word": "LUZ",
+        "ref": "Génesis 1:3",
+        "clue": "Lo primero que Dios llamó a aparecer."
+      },
+      {
+        "word": "DÍA",
+        "ref": "Génesis 1:5",
+        "clue": "Nombre que Dios dio a la parte luminosa."
+      },
+      {
+        "word": "MAR",
+        "ref": "Génesis 1:10",
+        "clue": "Nombre de las aguas reunidas."
+      },
+      {
+        "word": "SOL",
+        "ref": "Génesis 1:16",
+        "clue": "Astro mayor que alumbra el día."
+      },
+      {
+        "word": "LUNA",
+        "ref": "Génesis 1:16",
+        "clue": "Astro menor que alumbra la noche."
+      },
+      {
+        "word": "CIELO",
+        "ref": "Génesis 1:8",
+        "clue": "Nombre dado a la expansión."
+      },
+      {
+        "word": "TIERRA",
+        "ref": "Génesis 1:10",
+        "clue": "Nombre que recibió lo seco."
+      },
+      {
+        "word": "HIERBA",
+        "ref": "Génesis 1:12",
+        "clue": "Vegetación que brota y da semilla."
+      },
+      {
+        "word": "ÁRBOL",
+        "ref": "Génesis 1:12",
+        "clue": "Planta que da fruto con semilla."
+      },
+      {
+        "word": "PECES",
+        "ref": "Génesis 1:26",
+        "clue": "Animales del mar encomendados al ser humano."
+      },
+      {
+        "word": "AVES",
+        "ref": "Génesis 1:20",
+        "clue": "Criaturas que vuelan sobre la tierra."
+      },
+      {
+        "word": "SEMILLA",
+        "ref": "Génesis 1:11",
+        "clue": "De ella puede crecer una planta."
+      },
+      {
+        "word": "ESTRELLAS",
+        "ref": "Génesis 1:16",
+        "clue": "Luces que aparecen junto con las dos lumbreras."
+      },
+      {
+        "word": "LUMBRERAS",
+        "ref": "Génesis 1:14",
+        "clue": "Sirven para señalar días y tiempos."
+      },
+      {
+        "word": "REPOSO",
+        "ref": "Génesis 2:2–3",
+        "clue": "Lo que hizo Dios en el séptimo día."
+      },
+      {
+        "word": "NOCHE",
+        "ref": "Génesis 1:5",
+        "clue": "Nombre que Dios dio a la oscuridad."
+      },
+      {
+        "word": "AGUAS",
+        "ref": "Génesis 1:9",
+        "clue": "Se reunieron para que apareciera lo seco."
+      },
+      {
+        "word": "FRUTO",
+        "ref": "Génesis 1:12",
+        "clue": "Producto del árbol que contiene semilla."
+      },
+      {
+        "word": "TARDE",
+        "ref": "Génesis 1:5",
+        "clue": "Parte del ciclo que se menciona antes de la mañana."
+      },
+      {
+        "word": "MAÑANA",
+        "ref": "Génesis 1:5",
+        "clue": "Parte del ciclo que se menciona después de la tarde."
+      },
+      {
+        "word": "IMAGEN",
+        "ref": "Génesis 1:27",
+        "clue": "Dios creó al ser humano a la suya."
+      },
+      {
+        "word": "EXPANSIÓN",
+        "ref": "Génesis 1:6–8",
+        "clue": "Espacio que separa las aguas."
+      },
+      {
+        "word": "TIEMPOS",
+        "ref": "Génesis 1:14",
+        "clue": "Las luces del cielo permiten distinguirlos."
+      },
+      {
+        "word": "ESPECIES",
+        "ref": "Génesis 1:21",
+        "clue": "Grupos de seres vivos nombrados en la creación."
+      },
+      {
+        "word": "OSCURIDAD",
+        "ref": "Génesis 1:2–5",
+        "clue": "Cubría el abismo antes de aparecer la luz."
+      },
+      {
+        "word": "BENDICIÓN",
+        "ref": "Génesis 2:3",
+        "clue": "Dios la dio al séptimo día."
+      },
+      {
+        "word": "GANADO",
+        "ref": "Génesis 1:24–26",
+        "clue": "Animales terrestres domésticos nombrados junto con otros grupos."
+      },
+      {
+        "word": "ALUMBRAR",
+        "ref": "Génesis 1:15",
+        "clue": "Tarea de las luces celestes."
+      }
     ],
     "origenes": [
-      {"word":"ADÁN","ref":"Génesis 3:20","clue":"Esposo que dio nombre a Eva."},
-      {"word":"EVA","ref":"Génesis 4:1","clue":"Madre de Caín."},
-      {"word":"CAÍN","ref":"Génesis 4:1–2","clue":"Hijo que trabajaba la tierra."},
-      {"word":"ABEL","ref":"Génesis 4:2","clue":"Hermano que cuidaba ovejas."},
-      {"word":"SET","ref":"Génesis 4:25","clue":"Hijo que nació después de la muerte de Abel."},
-      {"word":"ENÓS","ref":"Génesis 4:26","clue":"Hijo de Set."},
-      {"word":"ENOC","ref":"Génesis 5:24","clue":"Descendiente que caminó con Dios."},
-      {"word":"EDÉN","ref":"Génesis 3:23–24","clue":"Jardín del cual salió el ser humano."},
-      {"word":"POLVO","ref":"Génesis 2:7","clue":"Material del suelo usado para formar al hombre."},
-      {"word":"COSTILLA","ref":"Génesis 2:21–22","clue":"Parte del hombre con la que fue formada la mujer."},
-      {"word":"SERPIENTE","ref":"Génesis 3:1","clue":"Animal astuto que habló con la mujer."},
-      {"word":"HUERTO","ref":"Génesis 2:15","clue":"Lugar en que el ser humano debía labrar y cuidar."},
-      {"word":"QUERUBINES","ref":"Génesis 3:24","clue":"Guardianes del camino al árbol de la vida."},
-      {"word":"AGRICULTOR","ref":"Génesis 4:2","clue":"Oficio de Caín, que labraba la tierra."}
+      {
+        "word": "ADÁN",
+        "ref": "Génesis 3:20",
+        "clue": "Esposo que dio nombre a Eva."
+      },
+      {
+        "word": "EVA",
+        "ref": "Génesis 4:1",
+        "clue": "Madre de Caín."
+      },
+      {
+        "word": "CAÍN",
+        "ref": "Génesis 4:1–2",
+        "clue": "Hijo que trabajaba la tierra."
+      },
+      {
+        "word": "ABEL",
+        "ref": "Génesis 4:2",
+        "clue": "Hermano que cuidaba ovejas."
+      },
+      {
+        "word": "SET",
+        "ref": "Génesis 4:25",
+        "clue": "Hijo que nació después de la muerte de Abel."
+      },
+      {
+        "word": "ENÓS",
+        "ref": "Génesis 4:26",
+        "clue": "Hijo de Set."
+      },
+      {
+        "word": "ENOC",
+        "ref": "Génesis 5:24",
+        "clue": "Descendiente que caminó con Dios."
+      },
+      {
+        "word": "EDÉN",
+        "ref": "Génesis 3:23–24",
+        "clue": "Jardín del cual salió el ser humano."
+      },
+      {
+        "word": "POLVO",
+        "ref": "Génesis 2:7",
+        "clue": "Material del suelo usado para formar al hombre."
+      },
+      {
+        "word": "COSTILLA",
+        "ref": "Génesis 2:21–22",
+        "clue": "Parte del hombre con la que fue formada la mujer."
+      },
+      {
+        "word": "SERPIENTE",
+        "ref": "Génesis 3:1",
+        "clue": "Animal astuto que habló con la mujer."
+      },
+      {
+        "word": "HUERTO",
+        "ref": "Génesis 2:15",
+        "clue": "Lugar en que el ser humano debía labrar y cuidar."
+      },
+      {
+        "word": "QUERUBINES",
+        "ref": "Génesis 3:24",
+        "clue": "Guardianes del camino al árbol de la vida."
+      },
+      {
+        "word": "AGRICULTOR",
+        "ref": "Génesis 4:2",
+        "clue": "Oficio de Caín, que labraba la tierra."
+      },
+      {
+        "word": "NAAMÁ",
+        "ref": "Génesis 4:22",
+        "clue": "Hermana de Tubal-caín."
+      },
+      {
+        "word": "JABAL",
+        "ref": "Génesis 4:20",
+        "clue": "Antepasado de los que habitan en tiendas y crían ganado."
+      },
+      {
+        "word": "JUBAL",
+        "ref": "Génesis 4:21",
+        "clue": "Antepasado de los músicos que tocan cuerda y flauta."
+      },
+      {
+        "word": "LAMEC",
+        "ref": "Génesis 4:19",
+        "clue": "Esposo de Ada y Zila."
+      },
+      {
+        "word": "ADA",
+        "ref": "Génesis 4:19–20",
+        "clue": "Madre de Jabal."
+      },
+      {
+        "word": "ZILA",
+        "ref": "Génesis 4:19–22",
+        "clue": "Madre de Tubal-caín."
+      },
+      {
+        "word": "NOD",
+        "ref": "Génesis 4:16",
+        "clue": "Tierra donde Caín se estableció al oriente de Edén."
+      },
+      {
+        "word": "FLAUTA",
+        "ref": "Génesis 4:21",
+        "clue": "Instrumento de viento asociado a los descendientes de Jubal."
+      },
+      {
+        "word": "ARPA",
+        "ref": "Génesis 4:21",
+        "clue": "Instrumento de cuerdas asociado a los descendientes de Jubal."
+      },
+      {
+        "word": "HIERRO",
+        "ref": "Génesis 4:22",
+        "clue": "Uno de los metales trabajados por Tubal-caín."
+      },
+      {
+        "word": "CUIDADO",
+        "ref": "Génesis 2:15",
+        "clue": "Responsabilidad encomendada en el jardín."
+      },
+      {
+        "word": "DESTIERRO",
+        "ref": "Génesis 4:12–16",
+        "clue": "Salida de Caín lejos del lugar donde vivía."
+      },
+      {
+        "word": "METUSALEM",
+        "ref": "Génesis 5:21–27",
+        "clue": "Hijo de Enoc que vivió 969 años."
+      },
+      {
+        "word": "GENERACIONES",
+        "ref": "Génesis 5:1–32",
+        "clue": "Orden en que se registra la descendencia de Adán."
+      }
     ],
     "diluvio": [
-      {"word":"NOÉ","ref":"Génesis 6:9","clue":"Hombre justo en sus generaciones."},
-      {"word":"ARCA","ref":"Génesis 6:14","clue":"Gran embarcación que Dios mandó construir."},
-      {"word":"SEM","ref":"Génesis 6:10","clue":"Uno de los hijos de Noé; su nombre tiene tres letras."},
-      {"word":"CAM","ref":"Génesis 9:18","clue":"Hijo de Noé al que se identifica como padre de Canaán."},
-      {"word":"JAFET","ref":"Génesis 9:18","clue":"Hijo de Noé; su nombre comienza con J."},
-      {"word":"GOFER","ref":"Génesis 6:14","clue":"Madera indicada para construir la embarcación."},
-      {"word":"BREA","ref":"Génesis 6:14","clue":"Sustancia para sellarla por dentro y por fuera."},
-      {"word":"LLUVIA","ref":"Génesis 7:12","clue":"Cayó durante cuarenta días y noches."},
-      {"word":"ARARAT","ref":"Génesis 8:4","clue":"Montes donde reposó el arca."},
-      {"word":"CUERVO","ref":"Génesis 8:7","clue":"Primera ave que Noé soltó."},
-      {"word":"PALOMA","ref":"Génesis 8:8","clue":"Ave que Noé soltó para saber si las aguas habían bajado."},
-      {"word":"OLIVO","ref":"Génesis 8:11","clue":"Árbol de la hoja que trajo la paloma."},
-      {"word":"ALTAR","ref":"Génesis 8:20","clue":"Lo que edificó Noé al salir del arca."},
-      {"word":"PACTO","ref":"Génesis 9:9–13","clue":"Compromiso que Dios estableció y señaló con el arco."},
-      {"word":"ARCOÍRIS","ref":"Génesis 9:13","clue":"Señal puesta por Dios en las nubes."}
+      {
+        "word": "NOÉ",
+        "ref": "Génesis 6:9",
+        "clue": "Hombre justo en sus generaciones."
+      },
+      {
+        "word": "ARCA",
+        "ref": "Génesis 6:14",
+        "clue": "Gran embarcación que Dios mandó construir."
+      },
+      {
+        "word": "SEM",
+        "ref": "Génesis 6:10",
+        "clue": "Uno de los hijos de Noé; su nombre tiene tres letras."
+      },
+      {
+        "word": "CAM",
+        "ref": "Génesis 9:18",
+        "clue": "Hijo de Noé al que se identifica como padre de Canaán."
+      },
+      {
+        "word": "JAFET",
+        "ref": "Génesis 9:18",
+        "clue": "Hijo de Noé; su nombre comienza con J."
+      },
+      {
+        "word": "GOFER",
+        "ref": "Génesis 6:14",
+        "clue": "Madera indicada para construir la embarcación."
+      },
+      {
+        "word": "BREA",
+        "ref": "Génesis 6:14",
+        "clue": "Sustancia para sellarla por dentro y por fuera."
+      },
+      {
+        "word": "LLUVIA",
+        "ref": "Génesis 7:12",
+        "clue": "Cayó durante cuarenta días y noches."
+      },
+      {
+        "word": "ARARAT",
+        "ref": "Génesis 8:4",
+        "clue": "Montes donde reposó el arca."
+      },
+      {
+        "word": "CUERVO",
+        "ref": "Génesis 8:7",
+        "clue": "Primera ave que Noé soltó."
+      },
+      {
+        "word": "PALOMA",
+        "ref": "Génesis 8:8",
+        "clue": "Ave que Noé soltó para saber si las aguas habían bajado."
+      },
+      {
+        "word": "OLIVO",
+        "ref": "Génesis 8:11",
+        "clue": "Árbol de la hoja que trajo la paloma."
+      },
+      {
+        "word": "ALTAR",
+        "ref": "Génesis 8:20",
+        "clue": "Lo que edificó Noé al salir del arca."
+      },
+      {
+        "word": "PACTO",
+        "ref": "Génesis 9:9–13",
+        "clue": "Compromiso que Dios estableció y señaló con el arco."
+      },
+      {
+        "word": "ARCOÍRIS",
+        "ref": "Génesis 9:13",
+        "clue": "Señal puesta por Dios en las nubes."
+      },
+      {
+        "word": "CODO",
+        "ref": "Génesis 6:15",
+        "clue": "Unidad con que se indican las medidas del arca."
+      },
+      {
+        "word": "PUERTA",
+        "ref": "Génesis 6:16",
+        "clue": "Debía quedar al costado del arca."
+      },
+      {
+        "word": "PISOS",
+        "ref": "Génesis 6:16",
+        "clue": "El arca tenía un nivel bajo, uno segundo y uno tercero."
+      },
+      {
+        "word": "PAREJA",
+        "ref": "Génesis 6:19",
+        "clue": "Dos ejemplares, macho y hembra, que se debían llevar."
+      },
+      {
+        "word": "VIÑA",
+        "ref": "Génesis 9:20",
+        "clue": "Cultivo que plantó Noé."
+      },
+      {
+        "word": "CUARENTA",
+        "ref": "Génesis 7:12",
+        "clue": "Número de días y noches de lluvia."
+      },
+      {
+        "word": "MONTAÑAS",
+        "ref": "Génesis 7:19–20",
+        "clue": "Elevaciones cubiertas durante la inundación."
+      },
+      {
+        "word": "ALIMENTO",
+        "ref": "Génesis 6:21",
+        "clue": "Provisiones que Noé debía reunir para todos a bordo."
+      },
+      {
+        "word": "FUENTES",
+        "ref": "Génesis 7:11",
+        "clue": "Se abrieron las del gran abismo."
+      },
+      {
+        "word": "ABISMO",
+        "ref": "Génesis 7:11",
+        "clue": "Lugar profundo del que brotaron las fuentes."
+      },
+      {
+        "word": "VIENTO",
+        "ref": "Génesis 8:1",
+        "clue": "Dios lo hizo pasar y comenzaron a bajar las aguas."
+      },
+      {
+        "word": "CUBIERTA",
+        "ref": "Génesis 8:13",
+        "clue": "Noé la quitó para mirar el suelo."
+      },
+      {
+        "word": "CANAÁN",
+        "ref": "Génesis 9:18",
+        "clue": "Hijo de Cam, mencionado al salir del arca."
+      }
     ],
     "patriarcas": [
-      {"word":"SARA","ref":"Génesis 17:15","clue":"Nombre que recibió la esposa de Abraham."},
-      {"word":"LOT","ref":"Génesis 14:12","clue":"Sobrino de Abraham al que se llevaron cautivo."},
-      {"word":"HARÁN","ref":"Génesis 11:26–27","clue":"Hermano de Abram y padre de Lot."},
-      {"word":"ISAAC","ref":"Génesis 17:19","clue":"Hijo prometido a Abraham y Sara."},
-      {"word":"AGAR","ref":"Génesis 16:1","clue":"Sierva egipcia de Sarai."},
-      {"word":"MAMRE","ref":"Génesis 18:1","clue":"Lugar donde Abraham estaba a la entrada de su tienda."},
-      {"word":"SALEM","ref":"Génesis 14:18","clue":"Ciudad de la que era rey Melquisedec."},
-      {"word":"HEBRÓN","ref":"Génesis 23:19","clue":"Lugar donde Abraham enterró a Sara."},
-      {"word":"MORIA","ref":"Génesis 22:2","clue":"Región hacia donde Abraham salió con Isaac."},
-      {"word":"REBECA","ref":"Génesis 24:67","clue":"Mujer que se casó con Isaac."},
-      {"word":"ISMAEL","ref":"Génesis 17:18–20","clue":"Hijo por quien rogó Abraham y a quien Dios también bendijo."},
-      {"word":"ABRAHAM","ref":"Génesis 17:5","clue":"Nombre nuevo que Dios dio a Abram."},
-      {"word":"MACPELA","ref":"Génesis 23:19","clue":"Cueva donde fue sepultada Sara; RV1909 escribe Macpela."},
-      {"word":"PROMESA","ref":"Génesis 17:19","clue":"Anuncio de Dios a Abraham sobre el hijo que tendría Sara."},
-      {"word":"MELQUISEDEC","ref":"Génesis 14:18","clue":"Rey y sacerdote que salió al encuentro de Abram."}
+      {
+        "word": "SARA",
+        "ref": "Génesis 17:15",
+        "clue": "Nombre que recibió la esposa de Abraham."
+      },
+      {
+        "word": "LOT",
+        "ref": "Génesis 14:12",
+        "clue": "Sobrino de Abraham al que se llevaron cautivo."
+      },
+      {
+        "word": "HARÁN",
+        "ref": "Génesis 11:26–27",
+        "clue": "Hermano de Abram y padre de Lot."
+      },
+      {
+        "word": "ISAAC",
+        "ref": "Génesis 17:19",
+        "clue": "Hijo prometido a Abraham y Sara."
+      },
+      {
+        "word": "AGAR",
+        "ref": "Génesis 16:1",
+        "clue": "Sierva egipcia de Sarai."
+      },
+      {
+        "word": "MAMRE",
+        "ref": "Génesis 18:1",
+        "clue": "Lugar donde Abraham estaba a la entrada de su tienda."
+      },
+      {
+        "word": "SALEM",
+        "ref": "Génesis 14:18",
+        "clue": "Ciudad de la que era rey Melquisedec."
+      },
+      {
+        "word": "HEBRÓN",
+        "ref": "Génesis 23:19",
+        "clue": "Lugar donde Abraham enterró a Sara."
+      },
+      {
+        "word": "MORIA",
+        "ref": "Génesis 22:2",
+        "clue": "Región hacia donde Abraham salió con Isaac."
+      },
+      {
+        "word": "REBECA",
+        "ref": "Génesis 24:67",
+        "clue": "Mujer que se casó con Isaac."
+      },
+      {
+        "word": "ISMAEL",
+        "ref": "Génesis 17:18–20",
+        "clue": "Hijo por quien rogó Abraham y a quien Dios también bendijo."
+      },
+      {
+        "word": "ABRAHAM",
+        "ref": "Génesis 17:5",
+        "clue": "Nombre nuevo que Dios dio a Abram."
+      },
+      {
+        "word": "MACPELA",
+        "ref": "Génesis 23:19",
+        "clue": "Cueva donde fue sepultada Sara; RV1909 escribe Macpela."
+      },
+      {
+        "word": "PROMESA",
+        "ref": "Génesis 17:19",
+        "clue": "Anuncio de Dios a Abraham sobre el hijo que tendría Sara."
+      },
+      {
+        "word": "MELQUISEDEC",
+        "ref": "Génesis 14:18",
+        "clue": "Rey y sacerdote que salió al encuentro de Abram."
+      },
+      {
+        "word": "ELÓN",
+        "ref": "Génesis 26:34",
+        "clue": "Padre de Basemat, esposa de Esaú."
+      },
+      {
+        "word": "ESAÚ",
+        "ref": "Génesis 25:25",
+        "clue": "Primer hijo de Rebeca e Isaac."
+      },
+      {
+        "word": "JACOB",
+        "ref": "Génesis 25:26",
+        "clue": "Gemelo que sujetaba el talón de Esaú."
+      },
+      {
+        "word": "LABÁN",
+        "ref": "Génesis 24:29",
+        "clue": "Hermano de Rebeca que salió al encuentro del siervo."
+      },
+      {
+        "word": "BETUEL",
+        "ref": "Génesis 24:15",
+        "clue": "Padre de Rebeca."
+      },
+      {
+        "word": "QUETURA",
+        "ref": "Génesis 25:1",
+        "clue": "Mujer que se casó con Abraham después de Sara."
+      },
+      {
+        "word": "EFRÓN",
+        "ref": "Génesis 23:8–16",
+        "clue": "Vendió a Abraham el terreno para sepultar a Sara."
+      },
+      {
+        "word": "CISTERNA",
+        "ref": "Génesis 37:24",
+        "clue": "Lugar vacío donde pusieron a José sus hermanos."
+      },
+      {
+        "word": "POZO",
+        "ref": "Génesis 24:11–20",
+        "clue": "Lugar donde Rebeca sacó agua."
+      },
+      {
+        "word": "CAMELLO",
+        "ref": "Génesis 24:63–64",
+        "clue": "Animal del que se bajó Rebeca al ver a Isaac."
+      },
+      {
+        "word": "GÉRAR",
+        "ref": "Génesis 20:1",
+        "clue": "Lugar en que se estableció Abraham por un tiempo."
+      },
+      {
+        "word": "ABIMELEC",
+        "ref": "Génesis 20:2",
+        "clue": "Rey de Gérar en el relato de Abraham y Sara."
+      },
+      {
+        "word": "LENTEJAS",
+        "ref": "Génesis 25:34",
+        "clue": "Ingrediente del guiso que recibió Esaú."
+      }
     ],
     "exodo": [
-      {"word":"MIRIAM","ref":"Éxodo 15:20","clue":"Hermana de Aarón que tomó el pandero; RV1909 escribe María."},
-      {"word":"MOISÉS","ref":"Éxodo 2:10","clue":"Niño que la hija de Faraón sacó del agua."},
-      {"word":"AARÓN","ref":"Éxodo 4:14","clue":"Hermano que hablaría en apoyo de Moisés."},
-      {"word":"HOREB","ref":"Éxodo 3:1","clue":"Monte cercano al lugar donde Moisés apacentaba el rebaño."},
-      {"word":"ZARZA","ref":"Éxodo 3:2","clue":"Arbusto que ardía sin consumirse."},
-      {"word":"VARA","ref":"Éxodo 4:2–4","clue":"Objeto de Moisés que se convirtió en serpiente."},
-      {"word":"MANÁ","ref":"Éxodo 16:31","clue":"Alimento que Israel recogía en el desierto."},
-      {"word":"SINAÍ","ref":"Éxodo 19:20","clue":"Monte al que Dios llamó a Moisés."},
-      {"word":"PLAGAS","ref":"Éxodo 9:14","clue":"Calamidades que Dios anunció contra Faraón."},
-      {"word":"PASCUA","ref":"Éxodo 12:11","clue":"Celebración de la noche de la salida."},
-      {"word":"EGIPTO","ref":"Éxodo 12:41","clue":"País del que salió el pueblo de Israel."},
-      {"word":"FARAÓN","ref":"Éxodo 5:2","clue":"Gobernante que se negó a dejar salir al pueblo."},
-      {"word":"SÉFORA","ref":"Éxodo 2:21","clue":"Esposa de Moisés."},
-      {"word":"PANDERO","ref":"Éxodo 15:20","clue":"Instrumento que tomó la hermana de Aarón."},
-      {"word":"MANDAMIENTOS","ref":"Éxodo 20:1–17","clue":"Enseñanzas dadas a Israel en el Sinaí."}
+      {
+        "word": "MIRIAM",
+        "ref": "Éxodo 15:20",
+        "clue": "Hermana de Aarón que tomó el pandero; RV1909 escribe María."
+      },
+      {
+        "word": "MOISÉS",
+        "ref": "Éxodo 2:10",
+        "clue": "Niño que la hija de Faraón sacó del agua."
+      },
+      {
+        "word": "AARÓN",
+        "ref": "Éxodo 4:14",
+        "clue": "Hermano que hablaría en apoyo de Moisés."
+      },
+      {
+        "word": "HOREB",
+        "ref": "Éxodo 3:1",
+        "clue": "Monte cercano al lugar donde Moisés apacentaba el rebaño."
+      },
+      {
+        "word": "ZARZA",
+        "ref": "Éxodo 3:2",
+        "clue": "Arbusto que ardía sin consumirse."
+      },
+      {
+        "word": "VARA",
+        "ref": "Éxodo 4:2–4",
+        "clue": "Objeto de Moisés que se convirtió en serpiente."
+      },
+      {
+        "word": "MANÁ",
+        "ref": "Éxodo 16:31",
+        "clue": "Alimento que Israel recogía en el desierto."
+      },
+      {
+        "word": "SINAÍ",
+        "ref": "Éxodo 19:20",
+        "clue": "Monte al que Dios llamó a Moisés."
+      },
+      {
+        "word": "PLAGAS",
+        "ref": "Éxodo 9:14",
+        "clue": "Calamidades que Dios anunció contra Faraón."
+      },
+      {
+        "word": "PASCUA",
+        "ref": "Éxodo 12:11",
+        "clue": "Celebración de la noche de la salida."
+      },
+      {
+        "word": "EGIPTO",
+        "ref": "Éxodo 12:41",
+        "clue": "País del que salió el pueblo de Israel."
+      },
+      {
+        "word": "FARAÓN",
+        "ref": "Éxodo 5:2",
+        "clue": "Gobernante que se negó a dejar salir al pueblo."
+      },
+      {
+        "word": "SÉFORA",
+        "ref": "Éxodo 2:21",
+        "clue": "Esposa de Moisés."
+      },
+      {
+        "word": "PANDERO",
+        "ref": "Éxodo 15:20",
+        "clue": "Instrumento que tomó la hermana de Aarón."
+      },
+      {
+        "word": "MANDAMIENTOS",
+        "ref": "Éxodo 20:1–17",
+        "clue": "Enseñanzas dadas a Israel en el Sinaí."
+      },
+      {
+        "word": "NILO",
+        "ref": "Éxodo 2:3–5",
+        "clue": "Río donde quedó la canasta con el pequeño Moisés."
+      },
+      {
+        "word": "LINO",
+        "ref": "Éxodo 9:31",
+        "clue": "Cultivo dañado por el granizo."
+      },
+      {
+        "word": "CEBADA",
+        "ref": "Éxodo 9:31",
+        "clue": "Cereal que espigaba cuando cayó el granizo."
+      },
+      {
+        "word": "CENIZA",
+        "ref": "Éxodo 9:8–10",
+        "clue": "Material que Moisés arrojó al aire antes de la plaga de llagas."
+      },
+      {
+        "word": "JUNCOS",
+        "ref": "Éxodo 2:3",
+        "clue": "Plantas de la orilla entre las que dejaron al niño."
+      },
+      {
+        "word": "CANASTA",
+        "ref": "Éxodo 2:3",
+        "clue": "Allí pusieron a Moisés para dejarlo junto al río."
+      },
+      {
+        "word": "MADIÁN",
+        "ref": "Éxodo 2:15",
+        "clue": "Tierra donde se refugió Moisés."
+      },
+      {
+        "word": "JETRO",
+        "ref": "Éxodo 3:1",
+        "clue": "Suegro de Moisés y sacerdote de Madián."
+      },
+      {
+        "word": "GRANIZO",
+        "ref": "Éxodo 9:23–25",
+        "clue": "Cayó sobre Egipto durante una plaga."
+      },
+      {
+        "word": "RANAS",
+        "ref": "Éxodo 8:3–6",
+        "clue": "Animales que salieron del río e invadieron Egipto."
+      },
+      {
+        "word": "PIOJOS",
+        "ref": "Éxodo 8:16–17",
+        "clue": "Plaga que apareció al golpear el polvo."
+      },
+      {
+        "word": "LANGOSTAS",
+        "ref": "Éxodo 10:13–15",
+        "clue": "Insectos que devoraron lo que dejó el granizo."
+      },
+      {
+        "word": "TINIEBLAS",
+        "ref": "Éxodo 10:21–23",
+        "clue": "Oscuridad que cubrió Egipto por tres días."
+      }
     ],
     "infancia": [
-      {"word":"JESÚS","ref":"Mateo 1:21","clue":"Nombre que el ángel indicó a José."},
-      {"word":"MARÍA","ref":"Mateo 1:18","clue":"Madre de Jesús."},
-      {"word":"JOSÉ","ref":"Mateo 1:16","clue":"Esposo de María."},
-      {"word":"BELÉN","ref":"Lucas 2:4–7","clue":"Ciudad donde nació Jesús."},
-      {"word":"MAGOS","ref":"Mateo 2:1–2","clue":"Visitantes de Oriente que buscaban al rey recién nacido."},
-      {"word":"ORO","ref":"Mateo 2:11","clue":"Metal valioso entre los regalos de los magos."},
-      {"word":"MIRRA","ref":"Mateo 2:11","clue":"Resina aromática que ofrecieron los magos."},
-      {"word":"ANA","ref":"Lucas 2:36–38","clue":"Profetisa que vio al niño en el templo."},
-      {"word":"TEMPLO","ref":"Lucas 2:46","clue":"Lugar donde encontraron a Jesús conversando con los maestros."},
-      {"word":"PAÑALES","ref":"Lucas 2:7","clue":"Piezas de tela con que envolvieron al recién nacido."},
-      {"word":"SIMEÓN","ref":"Lucas 2:25–32","clue":"Tomó al niño en brazos y alabó a Dios."},
-      {"word":"MESÍAS","ref":"Juan 1:41","clue":"Título que significa Cristo; Andrés lo usó al hablar de Jesús."},
-      {"word":"EMANUEL","ref":"Mateo 1:23","clue":"Nombre que se explica como Dios con nosotros."},
-      {"word":"NAZARET","ref":"Lucas 2:39","clue":"Ciudad a la que regresó la familia."},
-      {"word":"PESEBRE","ref":"Lucas 2:7","clue":"Lugar donde María acostó al recién nacido."},
-      {"word":"PASTORES","ref":"Lucas 2:8–11","clue":"Cuidaban rebaños cuando recibieron la buena noticia."},
-      {"word":"INCIENSO","ref":"Mateo 2:11","clue":"Regalo aromático que acompañó al oro y la mirra."}
+      {
+        "word": "JESÚS",
+        "ref": "Mateo 1:21",
+        "clue": "Nombre que el ángel indicó a José."
+      },
+      {
+        "word": "MARÍA",
+        "ref": "Mateo 1:18",
+        "clue": "Madre de Jesús."
+      },
+      {
+        "word": "JOSÉ",
+        "ref": "Mateo 1:16",
+        "clue": "Esposo de María."
+      },
+      {
+        "word": "BELÉN",
+        "ref": "Lucas 2:4–7",
+        "clue": "Ciudad donde nació Jesús."
+      },
+      {
+        "word": "MAGOS",
+        "ref": "Mateo 2:1–2",
+        "clue": "Visitantes de Oriente que buscaban al rey recién nacido."
+      },
+      {
+        "word": "ORO",
+        "ref": "Mateo 2:11",
+        "clue": "Metal valioso entre los regalos de los magos."
+      },
+      {
+        "word": "MIRRA",
+        "ref": "Mateo 2:11",
+        "clue": "Resina aromática que ofrecieron los magos."
+      },
+      {
+        "word": "ANA",
+        "ref": "Lucas 2:36–38",
+        "clue": "Profetisa que vio al niño en el templo."
+      },
+      {
+        "word": "TEMPLO",
+        "ref": "Lucas 2:46",
+        "clue": "Lugar donde encontraron a Jesús conversando con los maestros."
+      },
+      {
+        "word": "PAÑALES",
+        "ref": "Lucas 2:7",
+        "clue": "Piezas de tela con que envolvieron al recién nacido."
+      },
+      {
+        "word": "SIMEÓN",
+        "ref": "Lucas 2:25–32",
+        "clue": "Tomó al niño en brazos y alabó a Dios."
+      },
+      {
+        "word": "MESÍAS",
+        "ref": "Juan 1:41",
+        "clue": "Título que significa Cristo; Andrés lo usó al hablar de Jesús."
+      },
+      {
+        "word": "EMANUEL",
+        "ref": "Mateo 1:23",
+        "clue": "Nombre que se explica como Dios con nosotros."
+      },
+      {
+        "word": "NAZARET",
+        "ref": "Lucas 2:39",
+        "clue": "Ciudad a la que regresó la familia."
+      },
+      {
+        "word": "PESEBRE",
+        "ref": "Lucas 2:7",
+        "clue": "Lugar donde María acostó al recién nacido."
+      },
+      {
+        "word": "PASTORES",
+        "ref": "Lucas 2:8–11",
+        "clue": "Cuidaban rebaños cuando recibieron la buena noticia."
+      },
+      {
+        "word": "INCIENSO",
+        "ref": "Mateo 2:11",
+        "clue": "Regalo aromático que acompañó al oro y la mirra."
+      },
+      {
+        "word": "REY",
+        "ref": "Mateo 2:2",
+        "clue": "Título del recién nacido a quien buscaban los magos."
+      },
+      {
+        "word": "SUEÑO",
+        "ref": "Mateo 2:13",
+        "clue": "Momento en que José recibió la advertencia de huir."
+      },
+      {
+        "word": "NIÑO",
+        "ref": "Lucas 2:16",
+        "clue": "Lo encontraron acostado en un pesebre."
+      },
+      {
+        "word": "ESTRELLA",
+        "ref": "Mateo 2:9–10",
+        "clue": "Señal que guio a los magos hasta el lugar donde estaba el niño."
+      },
+      {
+        "word": "ORIENTE",
+        "ref": "Mateo 2:1",
+        "clue": "Región de donde procedían los magos."
+      },
+      {
+        "word": "HERODES",
+        "ref": "Mateo 2:1–3",
+        "clue": "Gobernante que se inquietó con la noticia del nacimiento."
+      },
+      {
+        "word": "ARQUELAO",
+        "ref": "Mateo 2:22",
+        "clue": "Hijo de Herodes que gobernaba en Judea."
+      },
+      {
+        "word": "JUDEA",
+        "ref": "Mateo 2:1",
+        "clue": "Región donde estaba Belén."
+      },
+      {
+        "word": "CENSO",
+        "ref": "Lucas 2:1–5",
+        "clue": "Registro de población por el que viajó José."
+      },
+      {
+        "word": "DECRETO",
+        "ref": "Lucas 2:1",
+        "clue": "Orden dada por Augusto para registrar a la población."
+      },
+      {
+        "word": "AUGUSTO",
+        "ref": "Lucas 2:1",
+        "clue": "Emperador que ordenó el registro."
+      },
+      {
+        "word": "SALVADOR",
+        "ref": "Lucas 2:11",
+        "clue": "Título anunciado a los pastores al nacer Jesús."
+      }
     ],
     "ensenanzas": [
-      {"word":"SAL","ref":"Mateo 5:13","clue":"Se usa para dar sabor; Jesús la usó para hablar de sus discípulos."},
-      {"word":"PAN","ref":"Mateo 6:11","clue":"Alimento de cada día pedido en la oración."},
-      {"word":"PAJA","ref":"Mateo 7:3–5","clue":"Partícula diminuta en el ojo ajeno de la comparación."},
-      {"word":"VIGA","ref":"Mateo 7:3–5","clue":"Madero grande en el ojo propio de la comparación."},
-      {"word":"ROCA","ref":"Mateo 7:24–25","clue":"Base firme donde construyó el hombre prudente."},
-      {"word":"ARENA","ref":"Mateo 7:26–27","clue":"Base donde construyó el hombre insensato."},
-      {"word":"REINO","ref":"Mateo 6:33","clue":"Lo que Jesús enseña a buscar primero junto con su justicia."},
-      {"word":"PERLA","ref":"Mateo 13:45–46","clue":"Joya por la que un mercader vendió todo."},
-      {"word":"TRIGO","ref":"Mateo 13:24–30","clue":"Cultivo que en la parábola creció junto a la cizaña."},
-      {"word":"CIZAÑA","ref":"Mateo 13:25","clue":"Mala hierba sembrada entre el trigo."},
-      {"word":"LIRIOS","ref":"Mateo 6:28","clue":"Flores del campo que Jesús invita a observar."},
-      {"word":"FARISEO","ref":"Lucas 18:10–14","clue":"El orador del relato que presumía de sí mismo."},
-      {"word":"PUBLICANO","ref":"Lucas 18:10–14","clue":"Cobrador de impuestos que pidió misericordia."},
-      {"word":"SEMBRADOR","ref":"Mateo 13:3–8","clue":"Salió a sembrar y su siembra cayó en distintos terrenos."},
-      {"word":"PRÓJIMO","ref":"Lucas 10:29–37","clue":"Persona a la que se mostró misericordia en el camino."}
+      {
+        "word": "SAL",
+        "ref": "Mateo 5:13",
+        "clue": "Se usa para dar sabor; Jesús la usó para hablar de sus discípulos."
+      },
+      {
+        "word": "PAN",
+        "ref": "Mateo 6:11",
+        "clue": "Alimento de cada día pedido en la oración."
+      },
+      {
+        "word": "PAJA",
+        "ref": "Mateo 7:3–5",
+        "clue": "Partícula diminuta en el ojo ajeno de la comparación."
+      },
+      {
+        "word": "VIGA",
+        "ref": "Mateo 7:3–5",
+        "clue": "Madero grande en el ojo propio de la comparación."
+      },
+      {
+        "word": "ROCA",
+        "ref": "Mateo 7:24–25",
+        "clue": "Base firme donde construyó el hombre prudente."
+      },
+      {
+        "word": "ARENA",
+        "ref": "Mateo 7:26–27",
+        "clue": "Base donde construyó el hombre insensato."
+      },
+      {
+        "word": "REINO",
+        "ref": "Mateo 6:33",
+        "clue": "Lo que Jesús enseña a buscar primero junto con su justicia."
+      },
+      {
+        "word": "PERLA",
+        "ref": "Mateo 13:45–46",
+        "clue": "Joya por la que un mercader vendió todo."
+      },
+      {
+        "word": "TRIGO",
+        "ref": "Mateo 13:24–30",
+        "clue": "Cultivo que en la parábola creció junto a la cizaña."
+      },
+      {
+        "word": "CIZAÑA",
+        "ref": "Mateo 13:25",
+        "clue": "Mala hierba sembrada entre el trigo."
+      },
+      {
+        "word": "LIRIOS",
+        "ref": "Mateo 6:28",
+        "clue": "Flores del campo que Jesús invita a observar."
+      },
+      {
+        "word": "FARISEO",
+        "ref": "Lucas 18:10–14",
+        "clue": "El orador del relato que presumía de sí mismo."
+      },
+      {
+        "word": "PUBLICANO",
+        "ref": "Lucas 18:10–14",
+        "clue": "Cobrador de impuestos que pidió misericordia."
+      },
+      {
+        "word": "SEMBRADOR",
+        "ref": "Mateo 13:3–8",
+        "clue": "Salió a sembrar y su siembra cayó en distintos terrenos."
+      },
+      {
+        "word": "PRÓJIMO",
+        "ref": "Lucas 10:29–37",
+        "clue": "Persona a la que se mostró misericordia en el camino."
+      },
+      {
+        "word": "DEUDA",
+        "ref": "Mateo 18:27",
+        "clue": "Lo que el rey perdonó a un siervo."
+      },
+      {
+        "word": "ACEITE",
+        "ref": "Lucas 10:34",
+        "clue": "Líquido que el samaritano usó para curar las heridas."
+      },
+      {
+        "word": "VINO",
+        "ref": "Lucas 10:34",
+        "clue": "Líquido que el samaritano aplicó junto con el aceite."
+      },
+      {
+        "word": "MILLA",
+        "ref": "Mateo 5:41",
+        "clue": "Distancia que Jesús usa al enseñar a ir más allá de lo exigido."
+      },
+      {
+        "word": "TÚNICA",
+        "ref": "Mateo 5:40",
+        "clue": "Prenda que alguien reclama en el ejemplo de Jesús."
+      },
+      {
+        "word": "POLILLA",
+        "ref": "Mateo 6:19–20",
+        "clue": "Insecto que puede arruinar lo que se acumula."
+      },
+      {
+        "word": "AYUNO",
+        "ref": "Mateo 6:16–18",
+        "clue": "Práctica que Jesús enseñó a no hacer para llamar la atención."
+      },
+      {
+        "word": "TESORO",
+        "ref": "Mateo 13:44",
+        "clue": "Hallazgo oculto que llevó a comprar un campo."
+      },
+      {
+        "word": "CAMPO",
+        "ref": "Mateo 13:44",
+        "clue": "Terreno donde estaba el hallazgo escondido."
+      },
+      {
+        "word": "POSADA",
+        "ref": "Lucas 10:34",
+        "clue": "Lugar adonde llevaron al hombre herido."
+      },
+      {
+        "word": "DENARIO",
+        "ref": "Lucas 10:35",
+        "clue": "Moneda de la que el samaritano entregó dos unidades."
+      },
+      {
+        "word": "LEVADURA",
+        "ref": "Mateo 13:33",
+        "clue": "La mujer la mezcló con harina."
+      },
+      {
+        "word": "MOSTAZA",
+        "ref": "Mateo 13:31–32",
+        "clue": "Planta que crece de una semilla muy pequeña."
+      }
     ],
     "amigos": [
-      {"word":"PEDRO","ref":"Mateo 4:18","clue":"Nombre por el que era conocido Simón, hermano de Andrés."},
-      {"word":"JUAN","ref":"Mateo 4:21","clue":"Hermano de Jacobo e hijo de Zebedeo."},
-      {"word":"ANDRÉS","ref":"Mateo 4:18","clue":"Hermano de Pedro con quien pescaba."},
-      {"word":"MARTA","ref":"Lucas 10:38–40","clue":"Recibió a Jesús en su casa y se ocupó de atender."},
-      {"word":"TOMÁS","ref":"Juan 20:24–25","clue":"Discípulo llamado Dídimo; al comienzo quiso ver las heridas."},
-      {"word":"FELIPE","ref":"Juan 1:43–46","clue":"Jesús lo llamó y él fue a buscar a Natanael."},
-      {"word":"MATEO","ref":"Mateo 9:9","clue":"Hombre sentado al cobro de tributos al que Jesús llamó."},
-      {"word":"LÁZARO","ref":"Juan 11:1–3","clue":"Hermano de Marta y María que enfermó en Betania."},
-      {"word":"REDES","ref":"Mateo 4:20–21","clue":"Instrumentos que unos dejaron y otros remendaban cuando Jesús los llamó."},
-      {"word":"BETANIA","ref":"Juan 11:1","clue":"Aldea de Lázaro y sus hermanas."},
-      {"word":"ZEBEDEO","ref":"Mateo 4:21","clue":"Padre de los dos hermanos que arreglaban las redes."},
-      {"word":"NATANAEL","ref":"Juan 1:45","clue":"Felipe le contó que habían encontrado a Jesús."},
-      {"word":"HIGUERA","ref":"Juan 1:48","clue":"Árbol bajo el cual Jesús había visto a Natanael."},
-      {"word":"GALILEA","ref":"Mateo 4:18–21","clue":"Región junto a cuyo mar Jesús llamó a pescadores."},
-      {"word":"LAGO","ref":"Lucas 5:1","clue":"Lugar de Genesaret donde Jesús enseñó cerca de los pescadores."}
+      {
+        "word": "PEDRO",
+        "ref": "Mateo 4:18",
+        "clue": "Nombre por el que era conocido Simón, hermano de Andrés."
+      },
+      {
+        "word": "JUAN",
+        "ref": "Mateo 4:21",
+        "clue": "Hermano de Jacobo e hijo de Zebedeo."
+      },
+      {
+        "word": "ANDRÉS",
+        "ref": "Mateo 4:18",
+        "clue": "Hermano de Pedro con quien pescaba."
+      },
+      {
+        "word": "MARTA",
+        "ref": "Lucas 10:38–40",
+        "clue": "Recibió a Jesús en su casa y se ocupó de atender."
+      },
+      {
+        "word": "TOMÁS",
+        "ref": "Juan 20:24–25",
+        "clue": "Discípulo llamado Dídimo; al comienzo quiso ver las heridas."
+      },
+      {
+        "word": "FELIPE",
+        "ref": "Juan 1:43–46",
+        "clue": "Jesús lo llamó y él fue a buscar a Natanael."
+      },
+      {
+        "word": "MATEO",
+        "ref": "Mateo 9:9",
+        "clue": "Hombre sentado al cobro de tributos al que Jesús llamó."
+      },
+      {
+        "word": "LÁZARO",
+        "ref": "Juan 11:1–3",
+        "clue": "Hermano de Marta y María que enfermó en Betania."
+      },
+      {
+        "word": "REDES",
+        "ref": "Mateo 4:20–21",
+        "clue": "Instrumentos que unos dejaron y otros remendaban cuando Jesús los llamó."
+      },
+      {
+        "word": "BETANIA",
+        "ref": "Juan 11:1",
+        "clue": "Aldea de Lázaro y sus hermanas."
+      },
+      {
+        "word": "ZEBEDEO",
+        "ref": "Mateo 4:21",
+        "clue": "Padre de los dos hermanos que arreglaban las redes."
+      },
+      {
+        "word": "NATANAEL",
+        "ref": "Juan 1:45",
+        "clue": "Felipe le contó que habían encontrado a Jesús."
+      },
+      {
+        "word": "HIGUERA",
+        "ref": "Juan 1:48",
+        "clue": "Árbol bajo el cual Jesús había visto a Natanael."
+      },
+      {
+        "word": "GALILEA",
+        "ref": "Mateo 4:18–21",
+        "clue": "Región junto a cuyo mar Jesús llamó a pescadores."
+      },
+      {
+        "word": "LAGO",
+        "ref": "Lucas 5:1",
+        "clue": "Lugar de Genesaret donde Jesús enseñó cerca de los pescadores."
+      },
+      {
+        "word": "SIMÓN",
+        "ref": "Lucas 7:40",
+        "clue": "Fariseo que invitó a Jesús a comer."
+      },
+      {
+        "word": "JACOBO",
+        "ref": "Mateo 4:21",
+        "clue": "Hermano de Juan que dejó la barca al ser llamado."
+      },
+      {
+        "word": "BARCA",
+        "ref": "Mateo 4:22",
+        "clue": "Embarcación que dejaron los hijos de Zebedeo."
+      },
+      {
+        "word": "MAESTRO",
+        "ref": "Juan 13:13",
+        "clue": "Título con que los discípulos se dirigían a Jesús."
+      },
+      {
+        "word": "ZAQUEO",
+        "ref": "Lucas 19:2–5",
+        "clue": "Jefe de cobradores de impuestos al que Jesús llamó por su nombre."
+      },
+      {
+        "word": "JERICÓ",
+        "ref": "Lucas 19:1–2",
+        "clue": "Ciudad en que Jesús se encontró con Zaqueo."
+      },
+      {
+        "word": "SICÓMORO",
+        "ref": "Lucas 19:4",
+        "clue": "Árbol al que se subió Zaqueo."
+      },
+      {
+        "word": "PERFUME",
+        "ref": "Juan 12:3",
+        "clue": "María lo derramó sobre los pies de Jesús en Betania."
+      },
+      {
+        "word": "JUDAS",
+        "ref": "Juan 13:26",
+        "clue": "Discípulo que recibió de Jesús el bocado."
+      },
+      {
+        "word": "NARDO",
+        "ref": "Juan 12:3",
+        "clue": "Planta del perfume que María usó en Betania."
+      },
+      {
+        "word": "HERMANA",
+        "ref": "Juan 11:28",
+        "clue": "Relación de María con Marta, que la llamó en secreto."
+      },
+      {
+        "word": "BODA",
+        "ref": "Juan 2:1–2",
+        "clue": "Celebración a la que invitaron a Jesús y a sus discípulos."
+      },
+      {
+        "word": "CANÁ",
+        "ref": "Juan 2:1",
+        "clue": "Pueblo de Galilea donde se celebró la boda."
+      }
     ],
     "resurreccion": [
-      {"word":"CENA","ref":"Lucas 24:29–31","clue":"Comida en la que los caminantes reconocieron a Jesús al partir el pan."},
-      {"word":"LIENZO","ref":"Juan 20:5–7","clue":"Tela mortuoria que quedó en la tumba."},
-      {"word":"TUMBA","ref":"Mateo 28:1–6","clue":"Lugar que visitaron las mujeres y encontraron vacío."},
-      {"word":"PIEDRA","ref":"Mateo 28:2","clue":"El ángel la removió de la entrada."},
-      {"word":"ÁNGEL","ref":"Mateo 28:5–6","clue":"Mensajero que anunció la resurrección a las mujeres."},
-      {"word":"EMAÚS","ref":"Lucas 24:13","clue":"Aldea hacia la que iban dos discípulos."},
-      {"word":"JARDÍN","ref":"Juan 19:41","clue":"Lugar cercano a la cruz donde había un sepulcro nuevo."},
-      {"word":"PESCA","ref":"Juan 21:6–11","clue":"Fue abundante después de echar la red al lado indicado."},
-      {"word":"PLAYA","ref":"Juan 21:4","clue":"Orilla donde Jesús se presentó al amanecer."},
-      {"word":"CLAVOS","ref":"Juan 20:25","clue":"Dejaron las marcas que Tomás quería ver."},
-      {"word":"SUDARIO","ref":"Juan 20:7","clue":"Paño de la cabeza encontrado aparte."},
-      {"word":"CLEOFAS","ref":"Lucas 24:18","clue":"Caminante que habló con Jesús rumbo a Emaús."},
-      {"word":"AMANECER","ref":"Juan 21:4","clue":"Momento en que Jesús apareció a la orilla."},
-      {"word":"RESUCITÓ","ref":"Mateo 28:6","clue":"Lo que el ángel anunció que había hecho Jesús."},
-      {"word":"MAGDALENA","ref":"Juan 20:18","clue":"Así se identifica a la María que anunció haber visto al Señor."}
+      {
+        "word": "CENA",
+        "ref": "Lucas 24:29–31",
+        "clue": "Comida en la que los caminantes reconocieron a Jesús al partir el pan."
+      },
+      {
+        "word": "LIENZO",
+        "ref": "Juan 20:5–7",
+        "clue": "Tela mortuoria que quedó en la tumba."
+      },
+      {
+        "word": "TUMBA",
+        "ref": "Mateo 28:1–6",
+        "clue": "Lugar que visitaron las mujeres y encontraron vacío."
+      },
+      {
+        "word": "PIEDRA",
+        "ref": "Mateo 28:2",
+        "clue": "El ángel la removió de la entrada."
+      },
+      {
+        "word": "ÁNGEL",
+        "ref": "Mateo 28:5–6",
+        "clue": "Mensajero que anunció la resurrección a las mujeres."
+      },
+      {
+        "word": "EMAÚS",
+        "ref": "Lucas 24:13",
+        "clue": "Aldea hacia la que iban dos discípulos."
+      },
+      {
+        "word": "JARDÍN",
+        "ref": "Juan 19:41",
+        "clue": "Lugar cercano a la cruz donde había un sepulcro nuevo."
+      },
+      {
+        "word": "PESCA",
+        "ref": "Juan 21:6–11",
+        "clue": "Fue abundante después de echar la red al lado indicado."
+      },
+      {
+        "word": "PLAYA",
+        "ref": "Juan 21:4",
+        "clue": "Orilla donde Jesús se presentó al amanecer."
+      },
+      {
+        "word": "CLAVOS",
+        "ref": "Juan 20:25",
+        "clue": "Dejaron las marcas que Tomás quería ver."
+      },
+      {
+        "word": "SUDARIO",
+        "ref": "Juan 20:7",
+        "clue": "Paño de la cabeza encontrado aparte."
+      },
+      {
+        "word": "CLEOFAS",
+        "ref": "Lucas 24:18",
+        "clue": "Caminante que habló con Jesús rumbo a Emaús."
+      },
+      {
+        "word": "AMANECER",
+        "ref": "Juan 21:4",
+        "clue": "Momento en que Jesús apareció a la orilla."
+      },
+      {
+        "word": "RESUCITÓ",
+        "ref": "Mateo 28:6",
+        "clue": "Lo que el ángel anunció que había hecho Jesús."
+      },
+      {
+        "word": "MAGDALENA",
+        "ref": "Juan 20:18",
+        "clue": "Así se identifica a la María que anunció haber visto al Señor."
+      },
+      {
+        "word": "MIEDO",
+        "ref": "Mateo 28:5",
+        "clue": "Emoción que el ángel pidió dejar atrás."
+      },
+      {
+        "word": "GOZO",
+        "ref": "Mateo 28:8",
+        "clue": "Alegría con que salieron las mujeres."
+      },
+      {
+        "word": "COSTADO",
+        "ref": "Juan 20:27",
+        "clue": "Parte del cuerpo que Jesús mostró a Tomás."
+      },
+      {
+        "word": "DUDAS",
+        "ref": "Lucas 24:38",
+        "clue": "Preguntas interiores que Jesús percibió en los discípulos."
+      },
+      {
+        "word": "MANOS",
+        "ref": "Lucas 24:39–40",
+        "clue": "Jesús las mostró junto con los pies."
+      },
+      {
+        "word": "PIES",
+        "ref": "Lucas 24:39–40",
+        "clue": "Jesús los mostró junto con las manos."
+      },
+      {
+        "word": "PESCADO",
+        "ref": "Lucas 24:42–43",
+        "clue": "Alimento que Jesús comió delante de ellos."
+      },
+      {
+        "word": "JERUSALÉN",
+        "ref": "Lucas 24:33",
+        "clue": "Ciudad a la que volvieron los discípulos de Emaús."
+      },
+      {
+        "word": "ESCRITURAS",
+        "ref": "Lucas 24:27",
+        "clue": "Jesús explicó su significado a los caminantes."
+      },
+      {
+        "word": "RECONOCER",
+        "ref": "Lucas 24:30–31",
+        "clue": "Lo que lograron los discípulos al partir el pan."
+      },
+      {
+        "word": "ESPANTO",
+        "ref": "Marcos 16:8",
+        "clue": "Reacción de las mujeres al salir del sepulcro."
+      },
+      {
+        "word": "VIGILANTES",
+        "ref": "Mateo 28:4",
+        "clue": "Personas que temblaron ante el ángel."
+      },
+      {
+        "word": "ENTRADA",
+        "ref": "Mateo 28:2",
+        "clue": "Lugar junto al que el ángel retiró la piedra."
+      }
     ],
     "comunidad": [
-      {"word":"SAULO","ref":"Hechos 9:1–4","clue":"Iba hacia Damasco cuando oyó la voz de Jesús."},
-      {"word":"LIDIA","ref":"Hechos 16:14–15","clue":"Vendedora que recibió a los mensajeros en su casa."},
-      {"word":"SILAS","ref":"Hechos 16:25","clue":"Oraba y cantaba con Pablo en la cárcel."},
-      {"word":"FELIZ","ref":"Hechos 16:34","clue":"Así se sintió el carcelero tras creer en Dios con su familia."},
-      {"word":"CÁRCEL","ref":"Hechos 16:23–26","clue":"Lugar que se sacudió mientras oraban los presos."},
-      {"word":"ROPAS","ref":"Hechos 9:39","clue":"Prendas que mostraron las viudas al recordar a Dorcas."},
-      {"word":"VIUDAS","ref":"Hechos 6:1","clue":"Personas cuya atención causó una preocupación en la comunidad."},
-      {"word":"LENGUAS","ref":"Hechos 2:3–4","clue":"Lo que el Espíritu permitió hablar a los reunidos."},
-      {"word":"PÚRPURA","ref":"Hechos 16:14","clue":"Producto que vendía Lidia."},
-      {"word":"TABITA","ref":"Hechos 9:36","clue":"Discípula de Jope conocida por ayudar a otros."},
-      {"word":"JOPE","ref":"Hechos 9:36","clue":"Ciudad donde vivía Tabita."},
-      {"word":"IGLESIA","ref":"Hechos 2:47","clue":"Comunidad a la que se iban sumando creyentes."},
-      {"word":"ESTEBAN","ref":"Hechos 6:5","clue":"Uno de los siete elegidos para el servicio de la comunidad."},
-      {"word":"BERNABÉ","ref":"Hechos 4:36–37","clue":"Vendió un terreno y entregó el dinero."},
-      {"word":"PENTECOSTÉS","ref":"Hechos 2:1–4","clue":"Fiesta en la que los reunidos recibieron al Espíritu Santo."}
+      {
+        "word": "SAULO",
+        "ref": "Hechos 9:1–4",
+        "clue": "Iba hacia Damasco cuando oyó la voz de Jesús."
+      },
+      {
+        "word": "LIDIA",
+        "ref": "Hechos 16:14–15",
+        "clue": "Vendedora que recibió a los mensajeros en su casa."
+      },
+      {
+        "word": "SILAS",
+        "ref": "Hechos 16:25",
+        "clue": "Oraba y cantaba con Pablo en la cárcel."
+      },
+      {
+        "word": "FELIZ",
+        "ref": "Hechos 16:34",
+        "clue": "Así se sintió el carcelero tras creer en Dios con su familia."
+      },
+      {
+        "word": "CÁRCEL",
+        "ref": "Hechos 16:23–26",
+        "clue": "Lugar que se sacudió mientras oraban los presos."
+      },
+      {
+        "word": "ROPAS",
+        "ref": "Hechos 9:39",
+        "clue": "Prendas que mostraron las viudas al recordar a Dorcas."
+      },
+      {
+        "word": "VIUDAS",
+        "ref": "Hechos 6:1",
+        "clue": "Personas cuya atención causó una preocupación en la comunidad."
+      },
+      {
+        "word": "LENGUAS",
+        "ref": "Hechos 2:3–4",
+        "clue": "Lo que el Espíritu permitió hablar a los reunidos."
+      },
+      {
+        "word": "PÚRPURA",
+        "ref": "Hechos 16:14",
+        "clue": "Producto que vendía Lidia."
+      },
+      {
+        "word": "TABITA",
+        "ref": "Hechos 9:36",
+        "clue": "Discípula de Jope conocida por ayudar a otros."
+      },
+      {
+        "word": "JOPE",
+        "ref": "Hechos 9:36",
+        "clue": "Ciudad donde vivía Tabita."
+      },
+      {
+        "word": "IGLESIA",
+        "ref": "Hechos 2:47",
+        "clue": "Comunidad a la que se iban sumando creyentes."
+      },
+      {
+        "word": "ESTEBAN",
+        "ref": "Hechos 6:5",
+        "clue": "Uno de los siete elegidos para el servicio de la comunidad."
+      },
+      {
+        "word": "BERNABÉ",
+        "ref": "Hechos 4:36–37",
+        "clue": "Vendió un terreno y entregó el dinero."
+      },
+      {
+        "word": "PENTECOSTÉS",
+        "ref": "Hechos 2:1–4",
+        "clue": "Fiesta en la que los reunidos recibieron al Espíritu Santo."
+      },
+      {
+        "word": "CASA",
+        "ref": "Hechos 16:15",
+        "clue": "Lugar al que Lidia invitó a los mensajeros."
+      },
+      {
+        "word": "ORAR",
+        "ref": "Hechos 16:25",
+        "clue": "Lo que hacían los presos junto con cantar."
+      },
+      {
+        "word": "CANTAR",
+        "ref": "Hechos 16:25",
+        "clue": "Lo que hacían Pablo y Silas a medianoche."
+      },
+      {
+        "word": "MESA",
+        "ref": "Hechos 6:2–3",
+        "clue": "Parte del servicio para el que se eligieron siete personas."
+      },
+      {
+        "word": "PATIO",
+        "ref": "Hechos 12:13",
+        "clue": "Espacio al que daba la puerta donde Pedro llamó."
+      },
+      {
+        "word": "RODE",
+        "ref": "Hechos 12:13–14",
+        "clue": "Joven que reconoció la voz de Pedro en la puerta."
+      },
+      {
+        "word": "AYUDA",
+        "ref": "Hechos 11:29",
+        "clue": "Lo que enviaron los discípulos a los hermanos de Judea."
+      },
+      {
+        "word": "TIENDAS",
+        "ref": "Hechos 18:3",
+        "clue": "Pablo y Aquila compartían el oficio de fabricarlas."
+      },
+      {
+        "word": "AQUILA",
+        "ref": "Hechos 18:2–3",
+        "clue": "Trabajaba en el mismo oficio de Pablo."
+      },
+      {
+        "word": "DAMASCO",
+        "ref": "Hechos 9:3",
+        "clue": "Ciudad a la que se acercaba Saulo cuando brilló una luz."
+      },
+      {
+        "word": "ANANÍAS",
+        "ref": "Hechos 9:10–17",
+        "clue": "Discípulo que visitó a Saulo en Damasco."
+      },
+      {
+        "word": "FILIPOS",
+        "ref": "Hechos 16:12–15",
+        "clue": "Ciudad donde Pablo y sus compañeros conocieron a Lidia."
+      },
+      {
+        "word": "ANTIOQUÍA",
+        "ref": "Hechos 11:26",
+        "clue": "Lugar donde se llamó cristianos por primera vez a los discípulos."
+      }
     ]
   }
 }
