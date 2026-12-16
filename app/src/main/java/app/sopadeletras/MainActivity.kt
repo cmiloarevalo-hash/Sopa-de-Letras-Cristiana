@@ -116,6 +116,7 @@ class MainActivity : ComponentActivity() {
                     AdventureBackdrop(modifier = androidx.compose.ui.Modifier.fillMaxSize())
                     NavHost(navController = nav, startDestination = "cover") {
                     composable("cover") {
+                        app.sopadeletras.ui.components.BetaUpdateNotice()
                         CoverScreen(onStart = { nav.navigate("home") {
                             popUpTo("cover") { inclusive = true }
                         } })

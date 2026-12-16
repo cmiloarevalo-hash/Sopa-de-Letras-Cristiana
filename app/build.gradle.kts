@@ -3,6 +3,12 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+fun betaString(name: String): String {
+    val value = providers.environmentVariable(name).orNull.orEmpty()
+    require(value.length <= 512 && value.all { it.isLetterOrDigit() || it in ":/._-+=" })
+    return "\"$value\""
+}
+
 android {
     namespace = "app.sopadeletras"
     compileSdk {
@@ -17,6 +23,9 @@ android {
         targetSdk = 36
         versionCode = 31
         versionName = "1.0.12"
+        buildConfigField("String", "BETA_MANIFEST_URL", "\"\"")
+        buildConfigField("String", "BETA_MANIFEST_PUBLIC_KEY", "\"\"")
+        buildConfigField("String", "BETA_DOWNLOAD_URL", "\"\"")
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -48,6 +57,9 @@ android {
             // Test-only identity; no release credentials or distribution change.
             applicationIdSuffix = ".a8prueba"
             versionNameSuffix = "-prueba-a8"
+            buildConfigField("String", "BETA_MANIFEST_URL", betaString("SOPA_BETA_MANIFEST_URL"))
+            buildConfigField("String", "BETA_MANIFEST_PUBLIC_KEY", betaString("SOPA_BETA_MANIFEST_PUBLIC_KEY"))
+            buildConfigField("String", "BETA_DOWNLOAD_URL", betaString("SOPA_BETA_DOWNLOAD_URL"))
         }
         release {
             isMinifyEnabled = true
@@ -69,6 +81,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     // Keep native libraries unstripped so the APK is identical whether or not the
     // build machine has the NDK (needed for F-Droid reproducible builds).
@@ -76,6 +89,15 @@ android {
         jniLibs {
             keepDebugSymbols += "**/*.so"
         }
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("debug")) { variant ->
+        val betaCode = providers.environmentVariable("SOPA_BETA_VERSION_CODE").orNull?.let {
+            requireNotNull(it.toIntOrNull()).also { code -> require(code in 32..2_100_000_000) }
+        } ?: 32
+        variant.outputs.forEach { it.versionCode.set(betaCode) }
     }
 }
 
