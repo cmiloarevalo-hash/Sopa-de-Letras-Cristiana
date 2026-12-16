@@ -28,7 +28,7 @@ class MysteryJourneyTest {
             assertEquals(id, words.size, words.distinct().size)
             assertTrue(id, answer.length in 3..6 && words.all { it.length in 3..6 })
             for (n in listOf(6, 8, 10)) {
-                val seed = (id.hashCode().toLong() shl 32) xor n.toLong()
+                val seed = id.hashCode().toLong() * 1009L + n
                 val puzzle = PuzzleGenerator.genCampaignMystery(
                     n, words, MysteryEntry(answer, field(scene, "clue"), field(scene, "ref")),
                     seed, Language.ES_FILL,

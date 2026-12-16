@@ -348,7 +348,7 @@ class MainActivity : ComponentActivity() {
                                 val challenge = journey.scenes[round]
                                 val isFinal = round == journey.scenes.lastIndex
                                 val seed = remember(challenge.id, size) {
-                                    (challenge.id.hashCode().toLong() shl 32) xor size.toLong()
+                                    challenge.id.hashCode().toLong() * 1009L + size
                                 }
                                 val vm: app.sopadeletras.ui.game.MysteryViewModel = viewModel(
                                     key = "freemys-v2-$size-${challenge.id}",
